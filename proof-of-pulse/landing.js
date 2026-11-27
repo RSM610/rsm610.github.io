@@ -92,3 +92,26 @@ if (window.isSecureContext && 'DeviceMotionEvent' in window && typeof DeviceMoti
   }
   reduce.addEventListener?.('change', () => { if (reduce.matches) layers.forEach(({ el }) => el.style.transform = ''); });
 })();
+
+// ---------- scroll parallax for the receipts and the last section's cards ----------
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const items = [...document.querySelectorAll('[data-px]')].map(el => ({ el, k: +el.dataset.px, y: 0 }));
+  let queued = false;
+  function frame() {
+    queued = false;
+    const vh = window.innerHeight, small = window.innerWidth < 900;
+    for (const it of items) {
+      const r = it.el.getBoundingClientRect();
+      const centre = r.top + r.height / 2 - it.y;           // position without our own offset
+      const d = centre - vh / 2;
+      if (centre < -vh || centre > vh * 2) continue;        // off screen: skip
+      it.y = reduce.matches || (small && it.el.classList.contains('stop')) ? 0 : -d * it.k * (small ? 0.4 : 1);
+      it.el.style.transform = `translate3d(0, ${it.y.toFixed(1)}px, 0)`;
+    }
+  }
+  const kick = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick);
+  kick();
+})();

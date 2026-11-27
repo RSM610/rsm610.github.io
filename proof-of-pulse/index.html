@@ -9,7 +9,7 @@
 <meta name="description" content="A sensor rides inside the parcel. If it gets dropped hard enough, the insurance pays the customer on Avalanche within seconds. No claim form.">
 <script src="vendor/qrcode.js?v=5"></script>
 <link rel="icon" href="logo.svg?v=5" type="image/svg+xml">
-<link rel="stylesheet" href="landing.css?v=5">
+<link rel="stylesheet" href="landing.css?v=7">
 </head>
 <body>
 
@@ -101,17 +101,8 @@
   <section class="route" aria-labelledby="routeH">
     <h2 id="routeH">What happens on the way from Lahore to Karachi</h2>
     <div class="roadmap">
-      <div class="trail" aria-hidden="true">
-        <svg viewBox="0 0 1200 260">
-          <defs><marker id="trail-head" viewBox="0 0 20 20" refX="10" refY="10" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M2 2 L18 10 L2 18 L7 10 Z" fill="#FFC21A" stroke="#1B2A4A" stroke-width="2.6" stroke-linejoin="round"/></marker></defs>
-          <path class="t-outline" d="M18 246 C60 246 92 210 150 210 C232 210 300 158 300 104 C300 52 222 50 222 104 C222 158 330 210 450 210 C520 210 548 150 600 150 C660 150 684 210 750 210 C832 210 900 158 900 104 C900 52 822 50 822 104 C822 158 930 210 1050 210 C1104 210 1138 176 1166 128"/>
-          <path class="t-dash" d="M18 246 C60 246 92 210 150 210 C232 210 300 158 300 104 C300 52 222 50 222 104 C222 158 330 210 450 210 C520 210 548 150 600 150 C660 150 684 210 750 210 C832 210 900 158 900 104 C900 52 822 50 822 104 C822 158 930 210 1050 210 C1104 210 1138 176 1166 128" marker-end="url(#trail-head)"/>
-        </svg>
-        <span class="pin p1">1</span><span class="pin p2">2</span><span class="pin p3 hit">!</span><span class="pin p4">4</span>
-        <span class="city c0">Lahore</span><span class="city c4">Karachi</span>
-      </div>
       <ol class="stops" role="list">
-        <li data-n="1" class="stop s1" role="listitem">
+        <li data-n="1" class="stop s1" role="listitem" data-px="0.10">
           <article class="receipt tl">
             <span class="tape-piece a" aria-hidden="true"></span>
             <header><span class="r-brand">PROOF-OF-PULSE</span><span>STOP 01 / 04</span><span class="r-place">LAHORE</span></header>
@@ -120,8 +111,9 @@
             <div class="r-rows"><div class="ln"><span>Premium</span><span>5%</span></div><div class="ln"><span>Cover locked</span><span>0.1 AVAX</span></div><div class="ln"><span>Status</span><span>INSURED</span></div></div>
             <footer><span class="r-bars" aria-hidden="true"></span><span>Recorded on Avalanche</span></footer>
           </article>
+          <svg class="hop" viewBox="0 0 64 56" aria-hidden="true"><path class="h-o" d="M4 40 C14 40 20 34 24 26 C29 14 18 8 15 18 C12 28 30 36 42 32 C50 30 55 26 58 21"/><path class="h-d" d="M4 40 C14 40 20 34 24 26 C29 14 18 8 15 18 C12 28 30 36 42 32 C50 30 55 26 58 21"/><path class="h-head" d="M51 16 L61 18 L57 27 Z"/></svg>
         </li>
-        <li data-n="2" class="stop s2" role="listitem">
+        <li data-n="2" class="stop s2" role="listitem" data-px="-0.06">
           <article class="receipt tr">
             <span class="tape-piece b" aria-hidden="true"></span>
             <header><span class="r-brand">PROOF-OF-PULSE</span><span>STOP 02 / 04</span><span class="r-place">BAHAWALPUR HUB</span></header>
@@ -130,8 +122,9 @@
             <div class="r-rows"><div class="ln"><span>Scan</span><span>signed</span></div><div class="ln"><span>Location</span><span>Bahawalpur</span></div><div class="ln"><span>Edits allowed</span><span>none</span></div></div>
             <footer><span class="r-bars" aria-hidden="true"></span><span>Recorded on Avalanche</span></footer>
           </article>
+          <svg class="hop flip" viewBox="0 0 64 56" aria-hidden="true"><path class="h-o" d="M4 40 C14 40 20 34 24 26 C29 14 18 8 15 18 C12 28 30 36 42 32 C50 30 55 26 58 21"/><path class="h-d" d="M4 40 C14 40 20 34 24 26 C29 14 18 8 15 18 C12 28 30 36 42 32 C50 30 55 26 58 21"/><path class="h-head" d="M51 16 L61 18 L57 27 Z"/></svg>
         </li>
-        <li data-n="!" class="stop s3 hit" role="listitem">
+        <li data-n="!" class="stop s3 hit" role="listitem" data-px="0.14">
           <article class="receipt tl">
             <span class="tape-piece a" aria-hidden="true"></span>
             <header><span class="r-brand">PROOF-OF-PULSE</span><span>STOP 03 / 04</span><span class="r-place">NEAR RAHIM YAR KHAN</span></header>
@@ -140,8 +133,9 @@
             <div class="r-rows"><div class="ln"><span>Impact</span><span>3.4 g</span></div><div class="ln"><span>Trigger</span><span>2.5 g</span></div><div class="ln"><span>Refund</span><span>0.1 AVAX</span></div></div><span class="r-stamp">PAID</span>
             <footer><span class="r-bars" aria-hidden="true"></span><span>Recorded on Avalanche</span></footer>
           </article>
+          <svg class="hop" viewBox="0 0 64 56" aria-hidden="true"><path class="h-o" d="M4 40 C14 40 20 34 24 26 C29 14 18 8 15 18 C12 28 30 36 42 32 C50 30 55 26 58 21"/><path class="h-d" d="M4 40 C14 40 20 34 24 26 C29 14 18 8 15 18 C12 28 30 36 42 32 C50 30 55 26 58 21"/><path class="h-head" d="M51 16 L61 18 L57 27 Z"/></svg>
         </li>
-        <li data-n="4" class="stop s4" role="listitem">
+        <li data-n="4" class="stop s4" role="listitem" data-px="-0.04">
           <article class="receipt tr">
             <span class="tape-piece b" aria-hidden="true"></span>
             <header><span class="r-brand">PROOF-OF-PULSE</span><span>STOP 04 / 04</span><span class="r-place">KARACHI</span></header>
@@ -155,21 +149,28 @@
     </div>
   </section>
 
-  <div class="tape-divider" aria-hidden="true"><span></span></div>
+  <div class="tape-divider" aria-hidden="true"><span class="t1">FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; </span><span class="t2">FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; </span></div>
 
   <section class="why">
-    <div>
+    <div class="why-col" data-px="0.05">
       <h2>Why sellers need this</h2>
-      <p>When a parcel arrives broken, the courier blames the packing, the customer blames the seller, and the seller usually refunds out of their own pocket. A claim means photos, forms and weeks of waiting, and small sellers rarely win.</p>
-      <p>Yet the moment of damage is measurable. A box that falls off a loading dock goes through a few hundred milliseconds of free fall and then a sharp spike. Record that reading where nobody can change it, agree on the rule in advance, and there is nothing left to argue about.</p>
+      <div class="sheet">
+        <span class="tape-piece a" aria-hidden="true"></span>
+        <p>When a parcel arrives broken, the courier blames the packing, the customer blames the seller, and the seller usually <mark>refunds out of their own pocket</mark>. A claim means photos, forms and <mark>weeks of waiting</mark>, and small sellers rarely win.</p>
+        <p>Yet the moment of damage is <mark>measurable</mark>. A box that falls off a loading dock goes through a few hundred milliseconds of free fall and then a sharp spike. Record that reading where nobody can change it, agree on the rule in advance, and <mark>there is nothing left to argue about</mark>.</p>
+      </div>
     </div>
-    <div>
+    <div class="why-col" data-px="-0.05">
       <h2>What you can check yourself</h2>
-      <ul class="checks">
-        <li><b>The payout rule is public code</b>A smart contract on Avalanche holds the pool and pays out above the agreed impact level. Anyone can read it.</li>
-        <li><b>Only the registered sensor can report</b>Every scan and impact reading is signed by the sensor's own key. Readings from anywhere else are rejected.</li>
-        <li><b>Every line of tracking is a transaction</b>Each entry on the tracking page links to its record on the Avalanche explorer.</li>
-      </ul>
+      <div class="tag">
+        <svg class="string" viewBox="0 0 120 70" aria-hidden="true"><path d="M60 64 C58 40 30 30 26 2" fill="none" stroke="#7a5a30" stroke-width="3" stroke-linecap="round"/><path d="M60 64 C64 42 92 36 98 4" fill="none" stroke="#7a5a30" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="hole" aria-hidden="true"></span>
+        <ul class="checks">
+          <li><span class="tick" aria-hidden="true"></span><div><b>The payout rule is public code</b>A smart contract on Avalanche holds the pool and pays out above the agreed impact level. Anyone can read it.</div></li>
+          <li><span class="tick" aria-hidden="true"></span><div><b>Only the registered sensor can report</b>Every scan and impact reading is signed by the sensor's own key. Readings from anywhere else are rejected.</div></li>
+          <li><span class="tick" aria-hidden="true"></span><div><b>Every line of tracking is a transaction</b>Each entry on the tracking page links to its record on the Avalanche explorer.</div></li>
+        </ul>
+      </div>
     </div>
   </section>
 </main>
@@ -197,6 +198,6 @@
   <span class="made">Built at BASECAMP 2026 on Avalanche</span>
 </footer>
 
-<script src="landing.js?v=5"></script>
+<script src="landing.js?v=7"></script>
 </body>
 </html>
