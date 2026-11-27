@@ -16,12 +16,6 @@ try {
   document.getElementById('qr').innerHTML = q.createSvgTag({ scalable: true, margin: 0 });
 } catch {}
 
-// Show the live contract if this browser has used the dashboard
-try {
-  const c = localStorage.getItem('popdash.contract');
-  if (c && /^0x[0-9a-fA-F]{40}$/.test(c)) document.getElementById('contractLine').innerHTML =
-    `Contract <a href="https://testnet.snowtrace.io/address/${c}" target="_blank" rel="noopener noreferrer">${c.slice(0, 6)}…${c.slice(-4)}</a> on the Fuji test network, so no real money moves.`;
-} catch {}
 
 // The one moment: drop the parcel
 const label = document.getElementById('label'), under = document.getElementById('under');

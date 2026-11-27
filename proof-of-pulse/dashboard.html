@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; img-src 'self' data: https://*.basemaps.cartocdn.com; connect-src 'self' https://api.avax-test.network http://127.0.0.1:8545 http://localhost:8545">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="logo.svg?v=5" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proof-of-Pulse · Track</title>
-<link rel="stylesheet" href="vendor/leaflet.css">
-<script src="vendor/ethers.umd.min.js"></script>
-<script src="vendor/qrcode.js"></script>
-<script src="vendor/leaflet.js"></script>
-<script src="common.js"></script>
+<link rel="stylesheet" href="vendor/leaflet.css?v=5">
+<script src="vendor/ethers.umd.min.js?v=5"></script>
+<script src="vendor/qrcode.js?v=5"></script>
+<script src="vendor/leaflet.js?v=5"></script>
+<script src="common.js?v=5"></script>
 <style>
   :root { --red:#E84142; --green:#2ecc71; --amber:#f5a623; --blue:#4da3ff; --bg:#0a0a0d; --card:#141419; --card2:#1a1a21; --line:#25252e; --mut:#8b8b9a; --txt:#f2f2f5; }
   * { box-sizing:border-box; }
@@ -139,7 +139,7 @@
 </head>
 <body>
 <header>
-  <div class="brand"><img src="logo.svg" alt="" width="34" height="34">Proof-of-<span>Pulse</span><small>TRACK</small></div>
+  <div class="brand"><img src="logo.svg?v=5" alt="" width="34" height="34">Proof-of-<span>Pulse</span><small>TRACK</small></div>
   <form class="search" id="searchForm"><input id="search" placeholder="Enter tracking number, e.g. PP-100000" autocomplete="off"><button>Track</button></form>
   <div class="net" id="netState">connecting…</div>
   <button class="chip" id="walletChip" hidden title="Wallet settings"><img id="chipIcon" alt="" hidden><span><b id="chipName"></b> <span id="chipAddr"></span></span></button>
@@ -284,6 +284,6 @@
   <div id="log"></div>
 </aside>
 
-<script src="dashboard.js"></script>
+<script src="dashboard.js?v=5"></script>
 </body>
 </html>
