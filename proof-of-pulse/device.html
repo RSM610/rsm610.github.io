@@ -6,129 +6,188 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="logo.svg?v=5" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>POP | Proof-of-Pulse Package Device</title>
+<meta name="theme-color" content="#B8925F">
+<title>POP | Parcel sensor</title>
 <script src="vendor/ethers.umd.min.js?v=5"></script>
 <script src="common.js?v=5"></script>
 <style>
-  :root { --red:#E84142; --green:#2ecc71; --amber:#f5a623; --blue:#4da3ff; --bg:#0d0d10; --card:#17171c; --line:#2a2a33; --mut:#8a8a99; }
+  @font-face { font-family:'Archivo'; src:url('fonts/archivo.woff2') format('woff2'); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
+  :root { --kraft:#B8925F; --kraft-deep:#8E6A3E; --kraft-light:#C9A675; --paper:#FFFEF8; --ink:#141414; --navy:#1B2A4A; --yellow:#FFC21A; --red:#D3241C; --green:#1E8A4C; --mut:#5a4426; --tape:rgba(232,200,120,.62); }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:#fff; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; transition:background .3s; }
-  body.flash-red { background:#5a0f10; } body.flash-green { background:#0f3d22; }
-  main { max-width:480px; margin:0 auto; padding:16px; }
-  h1 { font-size:20px; margin:4px 0 2px; display:flex; align-items:center; } h1 img { margin-right:10px; }
-  h1 .wm { display:flex; flex-direction:column; line-height:1; } h1 .wm b { font-size:26px; font-weight:900; letter-spacing:.04em; }
-  h1 .wm i { font-style:normal; font-size:11px; font-weight:600; color:var(--mut); letter-spacing:.06em; margin-top:3px; }
-  .sub { color:var(--mut); font-size:13px; margin-bottom:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; }
-  .card h3 { margin:0 0 10px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); }
-  details summary { cursor:pointer; font-weight:600; }
-  label { display:block; font-size:12px; color:var(--mut); margin:10px 0 4px; }
-  input { width:100%; padding:10px; border-radius:8px; border:1px solid var(--line); background:#0f0f13; color:#fff; font-family:ui-monospace,monospace; font-size:13px; }
-  button { font:inherit; border:0; border-radius:10px; padding:10px 14px; cursor:pointer; background:#2a2a33; color:#fff; }
-  button:disabled { opacity:.45; }
-  button.primary { background:var(--red); font-size:20px; font-weight:700; width:100%; padding:16px; }
-  button.ghost { background:transparent; border:1px solid var(--line); color:var(--mut); width:100%; margin-top:8px; font-size:13px; }
-  .row { display:flex; gap:8px; } .row > * { flex:1; }
-  .mono { font-family:ui-monospace,monospace; font-size:12px; word-break:break-all; }
-  .gauge { text-align:center; }
-  .gval { font-size:80px; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; }
-  .gunit { font-size:24px; color:var(--mut); }
-  .glabel { color:var(--mut); font-size:13px; margin-top:4px; }
-  canvas { width:100%; height:90px; display:block; margin-top:10px; }
-  .pill { display:inline-block; padding:3px 10px; border-radius:99px; font-size:12px; font-weight:600; background:#2a2a33; }
-  .pill.ok { background:#123d24; color:var(--green); } .pill.warn { background:#3d2e12; color:var(--amber); } .pill.bad { background:#3d1212; color:var(--red); } .pill.blue { background:#12283d; color:var(--blue); }
-  ol.steps { list-style:none; padding:0; margin:0; }
-  ol.steps li { padding:7px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; color:var(--mut); font-size:14px; }
+  body { margin:0; color:var(--ink); font-family:'Archivo',Arial,sans-serif; font-size:16px; line-height:1.45;
+    background-color:var(--kraft);
+    background-image:repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 2px, transparent 2px 14px), radial-gradient(ellipse at 30% 0%, var(--kraft-light), var(--kraft) 65%);
+    transition:background-color .3s; min-height:100vh; }
+  body.flash-red { background-color:#c4473a; } body.flash-green { background-color:#5f9e63; }
+  main { max-width:480px; margin:0 auto; padding:18px 16px 40px; }
+  :focus-visible { outline:3px solid var(--navy); outline-offset:2px; }
+
+  /* header */
+  .top { display:flex; align-items:center; gap:12px; margin:4px 0 8px; }
+  .top img { width:46px; height:46px; }
+  .wm { display:flex; flex-direction:column; line-height:1; }
+  .wm b { font-stretch:125%; font-weight:900; font-size:30px; letter-spacing:.02em; }
+  .wm i { font-style:normal; font-stretch:75%; font-weight:700; font-size:12px; letter-spacing:.08em; margin-top:3px; color:var(--mut); }
+  .intro { font-size:17px; margin:0 0 18px; }
+
+  /* paper cards with tape */
+  .card { position:relative; background:var(--paper); border:2.5px solid var(--ink); border-radius:5px; padding:18px 16px 16px; margin:0 0 22px; box-shadow:0 12px 18px -12px rgba(60,35,10,.6); }
+  .card::before { content:''; position:absolute; top:-13px; left:50%; width:86px; height:24px; margin-left:-43px; background:var(--tape); transform:rotate(-3deg);
+    clip-path:polygon(3% 0, 97% 3%, 100% 22%, 96.5% 45%, 100% 70%, 97% 100%, 2% 97%, 0 75%, 3.5% 50%, 0 24%); }
+  .card:nth-of-type(even)::before { transform:rotate(3deg); }
+  .step { display:flex; align-items:center; gap:10px; margin:0 0 10px; }
+  .num { flex:none; width:30px; height:30px; border-radius:50%; background:var(--yellow); border:2.5px solid var(--navy); color:var(--navy); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px; }
+  h2 { margin:0; font-stretch:75%; font-weight:850; font-size:22px; line-height:1.1; }
+  .hint { color:var(--mut); font-size:14px; margin:4px 0 0; }
+  details summary { cursor:pointer; list-style:none; }
+  details summary::-webkit-details-marker { display:none; }
+  details summary .chev { margin-left:auto; font-size:14px; color:var(--mut); }
+  details[open] summary .chev { transform:rotate(180deg); }
+
+  label { display:block; font-size:13px; font-weight:700; margin:12px 0 4px; }
+  input[type=text], input[type=password], input:not([type]) { width:100%; padding:11px; border-radius:6px; border:2px solid #b9a582; background:#fff; color:var(--ink); font:inherit; font-size:14px; font-family:ui-monospace,Consolas,monospace; }
+  .idbox { font-family:ui-monospace,Consolas,monospace; font-size:13px; word-break:break-all; background:#f6efdf; border:1.5px dashed #b9a582; border-radius:6px; padding:10px; }
+  .fuel { margin-top:8px; font-size:14px; }
+  button { font:inherit; font-weight:700; border:2.5px solid var(--ink); border-radius:6px; padding:11px 14px; cursor:pointer; background:var(--paper); color:var(--ink); }
+  button:disabled { opacity:.5; cursor:default; }
+  button.dark { background:var(--ink); color:#fff; }
+  .row { display:flex; gap:8px; margin-top:10px; } .row > * { flex:1; }
+  .big { display:block; width:100%; font-size:20px; padding:17px; background:var(--ink); color:#fff; border-radius:8px; box-shadow:0 4px 0 var(--navy); }
+  .big:active { transform:translateY(2px); box-shadow:0 2px 0 var(--navy); }
+  .quiet { display:block; width:100%; margin-top:10px; background:transparent; border:2px dashed var(--kraft-deep); color:#3a2a14; font-weight:600; font-size:14px; }
+  .warn-txt { color:#7a3b00; font-size:13px; margin:10px 0 0; }
+
+  /* parcel card */
+  .tno { font-family:ui-monospace,Consolas,monospace; font-size:13px; color:var(--mut); letter-spacing:.06em; }
+  .ship-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  #pLabel { font-stretch:75%; font-weight:850; font-size:22px; margin-top:6px; line-height:1.1; }
+  #pRoute { font-size:16px; margin-top:2px; }
+  #pMeta { font-size:14px; color:var(--mut); margin-top:6px; }
+  .pill { display:inline-block; padding:3px 10px; border-radius:99px; font-size:12px; font-weight:800; background:#eee3cc; color:#3a2a14; border:1.5px solid rgba(0,0,0,.15); }
+  .pill.ok { background:#d9f0df; color:var(--green); } .pill.warn { background:#fff1c7; color:#7a5400; } .pill.bad { background:#fde0dc; color:var(--red); } .pill.blue { background:#dde7fb; color:var(--navy); }
+
+  /* shake meter */
+  .meter { text-align:center; }
+  .gline { display:flex; align-items:baseline; justify-content:center; gap:6px; }
+  .gval { font-stretch:62%; font-size:88px; font-weight:900; line-height:.9; font-variant-numeric:tabular-nums; }
+  .gunit { font-size:22px; font-weight:800; color:var(--mut); }
+  .glabel { color:var(--mut); font-size:14px; margin-top:6px; }
+  canvas { width:100%; height:90px; display:block; margin-top:10px; background:#fbf6ea; border-radius:6px; border:1.5px solid #e6d9bd; }
+  .zones { display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-top:6px; }
+  .zones span:nth-child(1) { color:var(--green); } .zones span:nth-child(2) { color:#a06a00; } .zones span:nth-child(3) { color:var(--red); }
+  .toggle { display:flex; align-items:flex-start; gap:10px; font-size:14px; margin-top:14px; }
+  .toggle input { width:20px; height:20px; margin:1px 0 0; accent-color:var(--navy); flex:none; }
+  .err { color:var(--red); font-size:14px; font-weight:600; margin-top:10px; white-space:pre-wrap; }
+
+  /* what happens */
+  ol.steps { list-style:none; padding:0; margin:0; counter-reset:s; }
+  ol.steps li { counter-increment:s; display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1.5px dashed #d8c7a3; color:#8a7553; font-size:15px; }
   ol.steps li:last-child { border:0; }
-  ol.steps li.done { color:#fff; } ol.steps li.done::after { content:'✓'; color:var(--green); }
-  ol.steps li.active { color:var(--amber); } ol.steps li.active::after { content:'…'; }
-  .result { text-align:center; font-size:21px; font-weight:700; margin-top:8px; }
-  .result a { color:var(--red); font-size:14px; }
-  .err { color:var(--red); font-size:13px; margin-top:8px; white-space:pre-wrap; }
-  .warn-txt { color:var(--amber); font-size:12px; }
-  .scans { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .scans button { text-align:left; font-size:13px; padding:10px; line-height:1.3; }
-  .scans button small { color:var(--mut); display:block; font-size:11px; }
-  .scans button.sent { background:#123d24; } .scans button.sending { background:#3d2e12; }
+  ol.steps li::before { content:counter(s); width:24px; height:24px; flex:none; border-radius:50%; border:2px solid #c9b48c; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; }
+  ol.steps li.done { color:var(--ink); } ol.steps li.done::before { content:'✓'; background:var(--green); border-color:var(--green); color:#fff; }
+  ol.steps li.active { color:#7a5400; font-weight:700; } ol.steps li.active::before { border-color:var(--yellow); background:var(--yellow); color:var(--navy); }
+  .result { text-align:center; font-size:20px; font-weight:800; margin-top:10px; }
+  .result a { color:var(--navy); font-size:15px; }
+
+  /* stops */
+  .scans { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .scans button { text-align:left; font-size:14px; padding:12px 10px; line-height:1.25; border-width:2px; }
+  .scans button small { color:var(--mut); display:block; font-size:12px; font-weight:500; margin-top:2px; }
+  .scans button.sent { background:#d9f0df; border-color:var(--green); }
+  .scans button.sending { background:#fff1c7; border-color:#a06a00; }
   .scans .full { grid-column:1 / 3; }
-  .toggle { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--mut); margin-top:10px; }
-  .toggle input { width:auto; }
-  #activity { list-style:none; margin:0; padding:0; font-size:13px; max-height:180px; overflow:auto; }
-  #activity li { padding:6px 0; border-bottom:1px solid var(--line); display:flex; gap:8px; }
-  #activity li span:last-child { margin-left:auto; color:var(--mut); }
-  #activity a { color:var(--mut); }
+
+  /* history */
+  #activity { list-style:none; margin:0; padding:0; font-size:14px; max-height:220px; overflow:auto; }
+  #activity li { padding:8px 0; border-bottom:1.5px dashed #e0d2b4; display:flex; gap:8px; align-items:baseline; }
+  #activity li span:last-child { margin-left:auto; color:var(--mut); white-space:nowrap; }
+  #activity a { color:var(--navy); font-size:12px; }
+  .foot { text-align:center; font-size:13px; color:#3a2a14; margin-top:8px; }
+  .foot a { color:inherit; }
 </style>
 </head>
 <body>
 <main>
-  <h1><img src="logo.svg?v=5" alt="" width="34" height="34"><span class="wm"><b>POP</b><i>Proof-of-Pulse</i></span></h1>
-  <div class="sub">This phone travels with the package. Its sensor and GPS are a signed witness on Avalanche.</div>
+  <header class="top">
+    <img src="logo.svg?v=5" alt="" width="46" height="46">
+    <span class="wm"><b>POP</b><i>Parcel sensor</i></span>
+  </header>
+  <p class="intro">Put this phone in the box with the parcel. It feels every bump, and if the parcel gets hit hard enough to break, the customer is refunded automatically.</p>
 
   <details class="card" id="setup">
-    <summary>⚙️ Setup</summary>
-    <label>Contract address</label>
-    <input id="contract" placeholder="0x…">
-    <label>Shipment (policy ID, or <b>latest</b>)</label>
-    <input id="policy" placeholder="latest">
-    <label>Device wallet (this phone's signing key = the oracle)</label>
-    <div class="mono" id="oracleAddr">— none —</div>
-    <div class="mono" id="oracleBal"></div>
-    <div class="row" style="margin-top:8px">
-      <button id="genKey">Generate new</button>
-      <button id="copyAddr">Copy address</button>
+    <summary class="step"><span class="num">1</span><h2>Connect this phone</h2><span class="chev">▼</span></summary>
+    <p class="hint">Easiest way: scan the QR code on the seller's tracking page with this phone. It fills everything in for you.</p>
+    <label>This phone's ID</label>
+    <div class="idbox" id="oracleAddr">No phone ID yet</div>
+    <div class="fuel" id="oracleBal"></div>
+    <div class="row">
+      <button id="genKey">Make a phone ID</button>
+      <button id="copyAddr">Copy phone ID</button>
     </div>
-    <label>…or import a private key (Fuji test wallet only)</label>
-    <div class="row"><input id="importKey" placeholder="0x…" type="password"><button id="doImport" style="flex:0 0 auto">Import</button></div>
-    <p class="warn-txt">⚠️ Testnet only. The key stays on this phone (browser storage). Never use a wallet holding real funds.</p>
-    <button id="saveCfg" style="width:100%;margin-top:6px">Save</button>
+    <p class="hint">Send this phone ID to the seller. They link it on their tracking page and send a little "fuel" so the phone can post updates.</p>
+    <details style="margin-top:12px">
+      <summary class="hint" style="cursor:pointer">Advanced settings</summary>
+      <label for="contract">Shipment system address</label>
+      <input id="contract" placeholder="0x… (filled in by the QR code)">
+      <label for="policy">Which parcel (<b>latest</b> = the newest one)</label>
+      <input id="policy" placeholder="latest">
+      <label for="importKey">Use an existing phone key instead</label>
+      <div class="row" style="margin-top:0"><input id="importKey" placeholder="0x…" type="password"><button id="doImport" style="flex:0 0 auto">Use key</button></div>
+      <p class="warn-txt">For testing only. This key stays on this phone; never use one that holds real money.</p>
+    </details>
+    <button id="saveCfg" class="dark" style="width:100%;margin-top:14px">Save</button>
   </details>
 
-  <div class="card" id="shipCard" style="display:none">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <b id="tNo" class="mono" style="font-size:14px"></b>
+  <section class="card" id="shipCard" style="display:none">
+    <div class="step"><span class="num">2</span><h2>Your parcel</h2></div>
+    <div class="ship-top">
+      <span class="tno" id="tNo"></span>
       <span><span class="pill blue" id="pStage"></span> <span class="pill" id="pStatus"></span></span>
     </div>
-    <div style="font-size:17px;font-weight:700;margin-top:8px" id="pLabel"></div>
-    <div style="color:var(--mut);font-size:13px;margin-top:2px" id="pRoute"></div>
-    <div class="mono" style="margin-top:6px;color:var(--mut)" id="pMeta"></div>
-  </div>
+    <div id="pLabel"></div>
+    <div id="pRoute"></div>
+    <div id="pMeta"></div>
+  </section>
 
-  <div class="card gauge">
-    <div><span class="gval" id="gval">1.00</span><span class="gunit"> g</span></div>
-    <div class="glabel">Peak <b id="gpeak">0.00</b> g · Payout at <b id="gthr">—</b> g · <span id="motionState" class="pill">sensor off</span></div>
+  <section class="card meter">
+    <div class="step"><span class="num">3</span><h2>Watch for damage</h2></div>
+    <div class="gline"><span class="gval" id="gval">1.00</span><span class="gunit">g</span></div>
+    <div class="glabel">Hardest hit so far <b id="gpeak">0.00</b> g · refund above <b id="gthr">—</b> g · <span id="motionState" class="pill">not watching</span></div>
     <canvas id="spark" width="900" height="180"></canvas>
-  </div>
+    <div class="zones"><span>Calm</span><span>Rough handling</span><span>Damage → refund</span></div>
+    <p class="hint">"g" measures how hard the phone is shaken. Lying still is 1 g; a hard drop is 3 g or more.</p>
+    <button class="big" id="arm" style="margin-top:12px">Start watching the parcel</button>
+    <label class="toggle"><input type="checkbox" id="bumps" checked> Also write down rough handling (bumps that aren't hard enough for a refund)</label>
+    <div class="err" id="err"></div>
+  </section>
 
-  <button class="primary" id="arm">Arm sensor</button>
-  <label class="toggle"><input type="checkbox" id="bumps" checked> Also log rough handling on-chain (≥ 60% of payout threshold)</label>
-  <div class="err" id="err"></div>
-
-  <div class="card" style="margin-top:12px">
-    <h3>Drop → payout pipeline</h3>
+  <section class="card">
+    <div class="step"><span class="num">!</span><h2>What happens when it's dropped</h2></div>
     <ol class="steps">
-      <li id="s1">Sensor armed</li>
-      <li id="s2">Impact detected</li>
-      <li id="s3">Signed by device key</li>
-      <li id="s4">Broadcast to Avalanche</li>
-      <li id="s5">Contract paid customer</li>
+      <li id="s1">Phone is watching</li>
+      <li id="s2">Hard hit detected</li>
+      <li id="s3">Phone signs the reading</li>
+      <li id="s4">Sent to Avalanche</li>
+      <li id="s5">Customer refunded</li>
     </ol>
     <div class="result" id="result"></div>
-  </div>
+  </section>
 
-  <div class="card">
-    <h3>Tracking scans (signed, with location)</h3>
-    <div class="scans" id="scans"><div class="full" style="color:var(--mut);font-size:13px">Load a shipment first.</div></div>
-  </div>
+  <section class="card">
+    <div class="step"><span class="num">4</span><h2>Scan at each stop</h2></div>
+    <p class="hint" style="margin:0 0 12px">Tap a stop when the parcel reaches it. Everyone tracking the parcel sees it right away.</p>
+    <div class="scans" id="scans"><div class="full hint">Connect this phone first (step 1).</div></div>
+  </section>
 
-  <div class="card">
-    <h3>Device activity</h3>
-    <ul id="activity"><li style="color:var(--mut)">Nothing sent yet</li></ul>
-  </div>
+  <section class="card">
+    <div class="step"><span class="num">≡</span><h2>History</h2></div>
+    <ul id="activity"><li style="color:#8a7553">Nothing sent yet</li></ul>
+  </section>
 
-  <button class="ghost" id="simulate">Backup: simulate impact (if sensor misbehaves)</button>
-  <button class="ghost" id="reset">Reset / reload shipment</button>
+  <button class="quiet" id="simulate">Demo button: send a hard hit without dropping the phone</button>
+  <button class="quiet" id="reset">Start over with the newest parcel</button>
+  <p class="foot"><a href="./">About POP</a> · <a href="dashboard.html">Tracking page</a></p>
 </main>
-
-<script src="device.js?v=5"></script>
+<script src="device.js?v=6"></script>
 </body>
 </html>
