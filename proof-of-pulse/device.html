@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; img-src 'self' data:; connect-src 'self' https://api.avax-test.network http://127.0.0.1:8545 http://localhost:8545">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Proof-of-Pulse · Package Device</title>
 <script src="vendor/ethers.umd.min.js"></script>
@@ -14,7 +15,7 @@
   body { margin:0; background:var(--bg); color:#fff; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; transition:background .3s; }
   body.flash-red { background:#5a0f10; } body.flash-green { background:#0f3d22; }
   main { max-width:480px; margin:0 auto; padding:16px; }
-  h1 { font-size:20px; margin:4px 0 2px; } h1 span { color:var(--red); }
+  h1 { font-size:20px; margin:4px 0 2px; display:flex; align-items:center; } h1 img { margin-right:8px; } h1 span { color:var(--red); }
   .sub { color:var(--mut); font-size:13px; margin-bottom:14px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; }
   .card h3 { margin:0 0 10px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); }
@@ -58,7 +59,7 @@
 </head>
 <body>
 <main>
-  <h1>📦 Proof-of-<span>Pulse</span></h1>
+  <h1><img src="logo.svg" alt="" width="30" height="30">Proof-of-<span>Pulse</span></h1>
   <div class="sub">This phone travels with the package. Its sensor and GPS are a signed witness on Avalanche.</div>
 
   <details class="card" id="setup">

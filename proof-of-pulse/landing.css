@@ -17,7 +17,9 @@
 
   /* top bar */
   .bar { max-width:1200px; margin:0 auto; padding:22px 28px; display:flex; align-items:center; gap:28px; }
-  .mark { font-weight:800; font-stretch:75%; font-size:22px; text-decoration:none; letter-spacing:-.01em; }
+  .mark { font-weight:800; font-stretch:75%; font-size:22px; text-decoration:none; letter-spacing:-.01em; display:flex; align-items:center; gap:10px; }
+  .mark img { width:40px; height:40px; display:block; transition:transform .25s; }
+  .mark:hover img { transform:rotate(-8deg) translateY(-2px); }
   .bar nav { margin-left:auto; display:flex; gap:24px; font-size:16px; }
   .bar nav a { text-decoration-thickness:1.5px; text-underline-offset:4px; }
 
@@ -80,22 +82,9 @@
   .under .note { font-size:14px; color:#3a2a14; }
   .readout { font-stretch:75%; font-weight:800; font-size:22px; }
 
-  /* route: a real sequence, printed on a waybill strip */
+  /* route section heading */
   .route { max-width:1200px; margin:0 auto 90px; padding:0 28px; }
   .route h2, .why h2 { font-stretch:62%; font-weight:850; font-size:clamp(40px,5vw,64px); line-height:.95; margin:0 0 26px; letter-spacing:-.01em; }
-  .strip {
-    list-style:none; margin:0;
-    background:var(--paper); border-top:3px dashed var(--kraft-deep); border-bottom:3px dashed var(--kraft-deep);
-    padding:34px 34px 30px; display:grid; grid-template-columns:repeat(4,1fr); gap:28px; position:relative;
-  }
-  .strip::before { content:''; position:absolute; left:34px; right:34px; top:58px; height:3px; background:var(--ink); }
-  .stop { position:relative; }
-  .stop .pin { width:22px; height:22px; border-radius:50%; background:var(--paper); border:3px solid var(--ink); position:relative; z-index:1; margin-bottom:16px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; }
-  .stop.hit .pin { background:var(--red); border-color:var(--red); }
-  .stop h3 { font-stretch:75%; font-weight:800; font-size:23px; line-height:1.05; margin:0 0 8px; }
-  .stop p { margin:0; font-size:16px; line-height:1.5; }
-  .stop .chain { display:block; margin-top:10px; font-size:14px; color:#4b3a22; }
-  .stop.hit h3 { color:var(--red); }
 
   /* why + proof */
   .why { max-width:1200px; margin:0 auto; padding:0 28px 90px; display:grid; grid-template-columns:1fr 1fr; gap:64px; }
@@ -112,12 +101,11 @@
   @media (max-width:900px) {
     .hero { grid-template-columns:1fr; gap:40px; padding-top:16px; }
     .hero > div:first-child { padding-top:0; }
-    .strip { grid-template-columns:1fr 1fr; } .strip::before { display:none; }
     .why { grid-template-columns:1fr; gap:40px; }
     .bar nav a.hide-sm { display:none; }
   }
   @media (max-width:520px) {
-    body { font-size:17px; } .strip { grid-template-columns:1fr; padding:26px 22px; } .bar { padding:18px 20px; gap:14px; }
+    body { font-size:17px; } .bar { padding:18px 20px; gap:14px; }
     .hero, .route, .why { padding-left:20px; padding-right:20px; }
     .service { font-size:36px; } .stamp { font-size:52px; } .hero > div:first-child { padding-top:0; }
   }
@@ -143,4 +131,46 @@
   @media (max-width:900px) {
     .cert { left:auto; right:-40px; top:auto; bottom:30%; width:170px; height:170px; }
     .care { left:auto; right:24px; top:auto; bottom:6%; }
+  }
+
+  /* ---------- box-cutter cursor (blade extends over things you can click) ---------- */
+  html, body { cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22translate%287.1 0.5%29 scale%280.78%29 rotate%2845%29%22%3E%3Cpath d=%22M6 4 L12 4 L12 9 L11 9 Z%22 fill=%22%23DDE2E6%22 stroke=%22%23222%22 stroke-width=%221.1%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M10 4 L15 9%22 stroke=%22%238a949c%22 stroke-width=%22.8%22/%3E%3Crect x=%2211%22 y=%223%22 width=%225%22 height=%227%22 rx=%221%22 fill=%22%239AA3AB%22 stroke=%22%23222%22 stroke-width=%221.1%22/%3E%3Crect x=%2215%22 y=%221.6%22 width=%2229%22 height=%229.8%22 rx=%223%22 fill=%22%23F2C230%22 stroke=%22%23111%22 stroke-width=%221.3%22/%3E%3Crect x=%2219%22 y=%227.6%22 width=%2221%22 height=%223.8%22 rx=%221.6%22 fill=%22%231b1b1b%22/%3E%3Crect x=%2221%22 y=%22-0.4%22 width=%227%22 height=%223.4%22 rx=%221%22 fill=%22%232b2b2b%22 stroke=%22%23111%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M23 0.2v2.2M25 0.2v2.2M27 0.2v2.2%22 stroke=%22%23888%22 stroke-width=%22.7%22/%3E%3C/g%3E%3C/svg%3E") 8 6, auto; }
+  a, button, .btn, [role="button"] { cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22translate%287.1 0.5%29 scale%280.78%29 rotate%2845%29%22%3E%3Cpath d=%22M0 4 L12 4 L12 9 L5 9 Z%22 fill=%22%23DDE2E6%22 stroke=%22%23222%22 stroke-width=%221.1%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M4 4 L9 9%22 stroke=%22%238a949c%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M8 4 L13 9%22 stroke=%22%238a949c%22 stroke-width=%22.8%22/%3E%3Crect x=%2211%22 y=%223%22 width=%225%22 height=%227%22 rx=%221%22 fill=%22%239AA3AB%22 stroke=%22%23222%22 stroke-width=%221.1%22/%3E%3Crect x=%2215%22 y=%221.6%22 width=%2229%22 height=%229.8%22 rx=%223%22 fill=%22%23F2C230%22 stroke=%22%23111%22 stroke-width=%221.3%22/%3E%3Crect x=%2219%22 y=%227.6%22 width=%2221%22 height=%223.8%22 rx=%221.6%22 fill=%22%231b1b1b%22/%3E%3Crect x=%2221%22 y=%22-0.4%22 width=%227%22 height=%223.4%22 rx=%221%22 fill=%22%232b2b2b%22 stroke=%22%23111%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M23 0.2v2.2M25 0.2v2.2M27 0.2v2.2%22 stroke=%22%23888%22 stroke-width=%22.7%22/%3E%3C/g%3E%3C/svg%3E") 5 3, pointer; }
+
+  /* ---------- road map: the parcel's route as a road, stops as road signs ---------- */
+  .roadmap { display:grid; grid-template-columns:repeat(4, 1fr); grid-template-rows:auto 220px auto; }
+  .road { grid-column:1 / -1; grid-row:2; width:100%; height:100%; overflow:visible; }
+  .road .asphalt { fill:none; stroke:#2E2A25; stroke-width:46; stroke-linecap:round; }
+  .road .lane { fill:none; stroke:#F2E2B4; stroke-width:3; stroke-dasharray:16 14; }
+  .road path { vector-effect:non-scaling-stroke; }
+  .stops { display:contents; }
+  .stop { grid-row:1 / 4; display:grid; grid-template-rows:subgrid; position:relative; z-index:1; }
+  .s1 { grid-column:1; } .s2 { grid-column:2; } .s3 { grid-column:3; } .s4 { grid-column:4; }
+  .stop .card { position:relative; background:var(--paper); border:2.5px solid var(--ink); border-radius:4px; padding:16px 18px 18px; margin:0 10px; box-shadow:0 10px 18px -12px rgba(60,35,10,.55); }
+  .stop.up .card { grid-row:1; align-self:end; }
+  .stop.down .card { grid-row:3; align-self:start; }
+  .stop .sign { grid-row:2; justify-self:center; width:48px; height:48px; font-family:'Archivo',Arial,sans-serif; font-stretch:75%; filter:drop-shadow(0 3px 2px rgba(0,0,0,.35)); }
+  .stop.up .sign { align-self:start; margin-top:46px; }
+  .stop.down .sign { align-self:start; margin-top:126px; }
+  /* sign posts joining each card to its sign */
+  .stop.up .card::after, .stop.down .card::before { content:''; position:absolute; left:50%; height:46px; border-left:3px solid var(--ink); }
+  .stop.up .card::after { top:100%; margin-top:2.5px; }
+  .stop.down .card::before { bottom:100%; margin-bottom:2.5px; }
+  .stop .km { display:block; font-size:13px; color:#5a4426; margin-bottom:4px; }
+  .stop h3 { font-stretch:75%; font-weight:800; font-size:23px; line-height:1.05; margin:0 0 8px; }
+  .stop p { margin:0; font-size:16px; line-height:1.5; }
+  .stop .chain { display:block; margin-top:10px; padding-top:10px; border-top:1.5px dashed #b9a582; font-size:14px; color:#4b3a22; }
+  .stop.hit .card { border-color:var(--red); } .stop.hit h3 { color:var(--red); }
+  .stop.hit .card::after { border-color:var(--red); }
+
+  @media (max-width:900px) {
+    .roadmap { display:block; position:relative; padding-left:76px; }
+    .road { display:none; }
+    .roadmap::before { content:''; position:absolute; left:14px; top:0; bottom:0; width:40px; border-radius:20px; background:#2E2A25; }
+    .roadmap::after { content:''; position:absolute; left:32.5px; top:16px; bottom:16px; width:3px; background:repeating-linear-gradient(180deg, #F2E2B4 0 16px, transparent 16px 30px); }
+    .stops { display:block; list-style:none; margin:0; padding:0; }
+    .stop { display:block; margin:0 0 22px; }
+    .stop .card { margin:0; }
+    .stop .sign { position:absolute; left:-66px; top:16px; margin:0 !important; z-index:2; }
+    .stop.up .card::after, .stop.down .card::before { display:none; }
   }

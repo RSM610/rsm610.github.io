@@ -8,12 +8,13 @@
 <title>Proof-of-Pulse: parcels that file their own claim</title>
 <meta name="description" content="A sensor rides inside the parcel. If it gets dropped hard enough, the insurance pays the customer on Avalanche within seconds. No claim form.">
 <script src="vendor/qrcode.js"></script>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="landing.css">
 </head>
 <body>
 
 <header class="bar">
-  <a class="mark" href="./">Proof-of-Pulse</a>
+  <a class="mark" href="./"><img src="logo.svg" alt="" width="40" height="40"><span>Proof-of-Pulse</span></a>
   <nav>
     <a href="dashboard.html">Track a parcel</a>
     <a href="device.html" class="hide-sm">Use this phone as the sensor</a>
@@ -99,32 +100,38 @@
 
   <section class="route" aria-labelledby="routeH">
     <h2 id="routeH">What happens on the way from Lahore to Karachi</h2>
-    <ol class="strip">
-      <li class="stop">
-        <div class="pin">1</div>
-        <h3>Booked in Lahore</h3>
-        <p>The seller pays a 5% premium. The full cover is set aside in the insurance pool before the parcel moves.</p>
-        <span class="chain">Recorded: policy, cover, trigger level</span>
-      </li>
-      <li class="stop">
-        <div class="pin">2</div>
-        <h3>Scanned at Bahawalpur</h3>
-        <p>The sensor signs where the parcel is. Seller and customer see the same tracking history, and neither can edit it.</p>
-        <span class="chain">Recorded: location, signed by the sensor</span>
-      </li>
-      <li class="stop hit">
-        <div class="pin">3</div>
-        <h3>Dropped near Rahim Yar Khan</h3>
-        <p>The sensor reads 3.4 g, over the 2.5 g trigger. The same transaction that records the drop pays the customer.</p>
-        <span class="chain">Recorded: impact reading and payout</span>
-      </li>
-      <li class="stop">
-        <div class="pin">4</div>
-        <h3>Delivered in Karachi</h3>
-        <p>The customer opens a broken dinner set, but the refund is already in their Core wallet. The seller didn't pay it.</p>
-        <span class="chain">Recorded: final scan, policy closed</span>
-      </li>
-    </ol>
+    <div class="roadmap">
+      <svg class="road" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+        <path class="asphalt" d="M0 110 C60 110 90 70 150 70 S390 150 450 150 S690 70 750 70 S990 150 1050 150 S1170 110 1200 110"/>
+        <path class="lane" d="M0 110 C60 110 90 70 150 70 S390 150 450 150 S690 70 750 70 S990 150 1050 150 S1170 110 1200 110"/>
+      </svg>
+      <ol class="stops" role="list">
+        <li class="stop up s1" role="listitem">
+          <div class="card"><span class="km">Stop 1 of 4</span><h3>Booked in Lahore</h3>
+            <p>The seller pays a 5% premium. The full cover is set aside in the insurance pool before the parcel moves.</p>
+            <span class="chain">Recorded: policy, cover, trigger level</span></div>
+          <svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#FBFBF8" stroke="#000" stroke-width="4"/><text x="24" y="31" text-anchor="middle" font-size="21" font-weight="800">1</text></svg>
+        </li>
+        <li class="stop down s2" role="listitem">
+          <svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#FBFBF8" stroke="#000" stroke-width="4"/><text x="24" y="31" text-anchor="middle" font-size="21" font-weight="800">2</text></svg>
+          <div class="card"><span class="km">Stop 2 of 4</span><h3>Scanned at Bahawalpur</h3>
+            <p>The sensor signs where the parcel is. Seller and customer see the same tracking history, and neither can edit it.</p>
+            <span class="chain">Recorded: location, signed by the sensor</span></div>
+        </li>
+        <li class="stop up s3 hit" role="listitem">
+          <div class="card"><span class="km">Stop 3 of 4</span><h3>Dropped near Rahim Yar Khan</h3>
+            <p>The sensor reads 3.4 g, over the 2.5 g trigger. The same transaction that records the drop pays the customer.</p>
+            <span class="chain">Recorded: impact reading and payout</span></div>
+          <svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L45 42 H3 Z" fill="#FBFBF8" stroke="#D3241C" stroke-width="4.5" stroke-linejoin="round"/><text x="24" y="37" text-anchor="middle" font-size="22" font-weight="900" fill="#000">!</text></svg>
+        </li>
+        <li class="stop down s4" role="listitem">
+          <svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#FBFBF8" stroke="#000" stroke-width="4"/><text x="24" y="31" text-anchor="middle" font-size="21" font-weight="800">4</text></svg>
+          <div class="card"><span class="km">Stop 4 of 4</span><h3>Delivered in Karachi</h3>
+            <p>The customer opens a broken dinner set, but the refund is already in their Core wallet. The seller didn't pay it.</p>
+            <span class="chain">Recorded: final scan, policy closed</span></div>
+        </li>
+      </ol>
+    </div>
   </section>
 
   <section class="why">
