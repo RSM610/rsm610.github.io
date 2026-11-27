@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; img-src 'self' data:; connect-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof-of-Pulse: parcels that file their own claim</title>
+<meta name="description" content="A sensor rides inside the parcel. If it gets dropped hard enough, the insurance pays the customer on Avalanche within seconds. No claim form.">
+<script src="vendor/qrcode.js"></script>
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="./">Proof-of-Pulse</a>
+  <nav>
+    <a href="dashboard.html">Track a parcel</a>
+    <a href="device.html" class="hide-sm">Use this phone as the sensor</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero-wrap">
+  <div class="scene" aria-hidden="true">
+    <div class="layer" data-depth="0.12" data-scroll="0.35">
+      <div class="seam"></div>
+      <div class="band"></div>
+    </div>
+    <div class="layer" data-depth="0.4" data-scroll="0.18">
+      <svg class="cert" viewBox="0 0 240 240">
+        <defs><path id="ring" d="M120,120 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs>
+        <circle cx="120" cy="120" r="112" fill="none" stroke="currentColor" stroke-width="4"/>
+        <circle cx="120" cy="120" r="74" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <text font-size="15.5" font-weight="700" letter-spacing="1.4"><textPath href="#ring">BOX CERTIFICATE  SINGLE WALL  BURSTING TEST 200 LBS PER SQ IN  MADE IN LAHORE</textPath></text>
+        <text x="120" y="104" text-anchor="middle" font-size="17" font-weight="800">GROSS WT</text>
+        <text x="120" y="126" text-anchor="middle" font-size="17" font-weight="800">LT 20 KG</text>
+        <text x="120" y="150" text-anchor="middle" font-size="13" font-weight="600">SIZE LIMIT 120 CM</text>
+      </svg>
+      <div class="care">
+        <svg viewBox="0 0 40 40"><path d="M12 6h16l-1.5 11a6.5 6.5 0 0 1-13 0z" fill="#000"/><path d="M20 23.5V32M14 32h12" stroke="#000" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>Handle with care.<br>Fragile contents.</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>The parcel files its own claim.</h1>
+      <p class="lede">A sensor rides inside the box. If the parcel is dropped hard enough to break what's inside, the sensor signs that reading onto Avalanche and the insurance pays the customer within seconds. Nobody fills in a form or argues with the courier.</p>
+      <div class="ctas">
+        <a class="btn solid" href="dashboard.html">Track a parcel</a>
+        <a class="btn" href="device.html">Turn this phone into a sensor</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="lift" id="lift" data-depth="1" data-scroll="-0.05"><div class="label" id="label">
+        <span class="tape l"></span><span class="tape r"></span>
+        <div class="lrow top">
+          <div class="service">INSURED<small>Impact-covered parcel</small></div>
+          <div class="marks" aria-hidden="true">
+            <!-- this way up -->
+            <svg viewBox="0 0 42 42"><rect x="1.5" y="1.5" width="39" height="39" fill="none" stroke="#000" stroke-width="2.5"/><path d="M14 30V14l-5 6M14 14l5 6M28 30V14l-5 6M28 14l5 6" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 34h24" stroke="#000" stroke-width="3"/></svg>
+            <!-- fragile glass -->
+            <svg viewBox="0 0 42 42"><rect x="1.5" y="1.5" width="39" height="39" fill="none" stroke="#000" stroke-width="2.5"/><path d="M13 8h16l-1.5 11a6.5 6.5 0 0 1-13 0z" fill="#000"/><path d="M21 25.5V34M15 34h12" stroke="#000" stroke-width="3" stroke-linecap="round"/><path d="M19 9l2 5-3 3" stroke="#fff" stroke-width="1.6" fill="none"/></svg>
+          </div>
+        </div>
+        <div class="lrow">
+          <dl class="addr">
+            <dt>From</dt><dd>Small ceramics studio, Lahore</dd>
+            <dt>To</dt><dd><b>Customer, Karachi</b></dd>
+            <dt>Contents</dt><dd>Handmade dinner set, 12 pieces</dd>
+          </dl>
+        </div>
+        <div class="lrow track">
+          <svg id="barcode" viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="Barcode for PP-100001"></svg>
+          <div>PP-100001</div>
+        </div>
+        <div class="lrow bottom">
+          <div>
+            <div class="cover"><b>Covered for 0.1 AVAX</b>Pays out automatically above 2.5 g of impact</div>
+            <div class="indicator">
+              <span class="sticker"><span class="vial"></span></span>
+              <small id="indText">Impact indicator. Turns red if this parcel is hit hard enough to pay out.</small>
+            </div>
+          </div>
+          <a class="qr" id="qr" href="dashboard.html" aria-label="Open the tracking page"></a>
+        </div>
+        <div class="stamp" aria-hidden="true">REFUNDED<small>0.1 AVAX</small></div>
+      </div></div>
+
+      <div class="under" id="under" aria-live="polite">
+        <button class="btn solid" id="drop">Drop the parcel</button>
+        <p id="shakeHint" hidden>Or give your phone a hard shake.</p>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="route" aria-labelledby="routeH">
+    <h2 id="routeH">What happens on the way from Lahore to Karachi</h2>
+    <ol class="strip">
+      <li class="stop">
+        <div class="pin">1</div>
+        <h3>Booked in Lahore</h3>
+        <p>The seller pays a 5% premium. The full cover is set aside in the insurance pool before the parcel moves.</p>
+        <span class="chain">Recorded: policy, cover, trigger level</span>
+      </li>
+      <li class="stop">
+        <div class="pin">2</div>
+        <h3>Scanned at Bahawalpur</h3>
+        <p>The sensor signs where the parcel is. Seller and customer see the same tracking history, and neither can edit it.</p>
+        <span class="chain">Recorded: location, signed by the sensor</span>
+      </li>
+      <li class="stop hit">
+        <div class="pin">3</div>
+        <h3>Dropped near Rahim Yar Khan</h3>
+        <p>The sensor reads 3.4 g, over the 2.5 g trigger. The same transaction that records the drop pays the customer.</p>
+        <span class="chain">Recorded: impact reading and payout</span>
+      </li>
+      <li class="stop">
+        <div class="pin">4</div>
+        <h3>Delivered in Karachi</h3>
+        <p>The customer opens a broken dinner set, but the refund is already in their Core wallet. The seller didn't pay it.</p>
+        <span class="chain">Recorded: final scan, policy closed</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="why">
+    <div>
+      <h2>Why sellers need this</h2>
+      <p>When a parcel arrives broken, the courier blames the packing, the customer blames the seller, and the seller usually refunds out of their own pocket. A claim means photos, forms and weeks of waiting, and small sellers rarely win.</p>
+      <p>Yet the moment of damage is measurable. A box that falls off a loading dock goes through a few hundred milliseconds of free fall and then a sharp spike. Record that reading where nobody can change it, agree on the rule in advance, and there is nothing left to argue about.</p>
+    </div>
+    <div>
+      <h2>What you can check yourself</h2>
+      <ul class="checks">
+        <li><b>The payout rule is public code</b>A smart contract on Avalanche holds the pool and pays out above the agreed impact level. Anyone can read it.</li>
+        <li><b>Only the registered sensor can report</b>Every scan and impact reading is signed by the sensor's own key. Readings from anywhere else are rejected.</li>
+        <li><b>Every line of tracking is a transaction</b>Each entry on the tracking page links to its record on the Avalanche explorer.</li>
+      </ul>
+      <p class="honest">In this prototype the sensor is a phone, and the hub scans along the route use fixed city locations. A real rollout would put a sealed, tamper-resistant tracker inside each box.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Built for BASECAMP 2026 on Avalanche. Refunds are paid to the customer's <a href="https://core.app" target="_blank" rel="noopener noreferrer">Core</a> wallet.</span>
+  <span id="contractLine">Runs on the Fuji test network, so no real money moves.</span>
+  <span><a href="dashboard.html">Tracking page</a></span>
+</footer>
+
+<script src="landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; img-src 'self' data:; connect-src 'self' https://api.avax-test.network http://127.0.0.1:8545 http://localhost:8545">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Proof-of-Pulse · Package Device</title>
+<script src="vendor/ethers.umd.min.js"></script>
+<script src="common.js"></script>
+<style>
+  :root { --red:#E84142; --green:#2ecc71; --amber:#f5a623; --blue:#4da3ff; --bg:#0d0d10; --card:#17171c; --line:#2a2a33; --mut:#8a8a99; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:#fff; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; transition:background .3s; }
+  body.flash-red { background:#5a0f10; } body.flash-green { background:#0f3d22; }
+  main { max-width:480px; margin:0 auto; padding:16px; }
+  h1 { font-size:20px; margin:4px 0 2px; } h1 span { color:var(--red); }
+  .sub { color:var(--mut); font-size:13px; margin-bottom:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; }
+  .card h3 { margin:0 0 10px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); }
+  details summary { cursor:pointer; font-weight:600; }
+  label { display:block; font-size:12px; color:var(--mut); margin:10px 0 4px; }
+  input { width:100%; padding:10px; border-radius:8px; border:1px solid var(--line); background:#0f0f13; color:#fff; font-family:ui-monospace,monospace; font-size:13px; }
+  button { font:inherit; border:0; border-radius:10px; padding:10px 14px; cursor:pointer; background:#2a2a33; color:#fff; }
+  button:disabled { opacity:.45; }
+  button.primary { background:var(--red); font-size:20px; font-weight:700; width:100%; padding:16px; }
+  button.ghost { background:transparent; border:1px solid var(--line); color:var(--mut); width:100%; margin-top:8px; font-size:13px; }
+  .row { display:flex; gap:8px; } .row > * { flex:1; }
+  .mono { font-family:ui-monospace,monospace; font-size:12px; word-break:break-all; }
+  .gauge { text-align:center; }
+  .gval { font-size:80px; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; }
+  .gunit { font-size:24px; color:var(--mut); }
+  .glabel { color:var(--mut); font-size:13px; margin-top:4px; }
+  canvas { width:100%; height:90px; display:block; margin-top:10px; }
+  .pill { display:inline-block; padding:3px 10px; border-radius:99px; font-size:12px; font-weight:600; background:#2a2a33; }
+  .pill.ok { background:#123d24; color:var(--green); } .pill.warn { background:#3d2e12; color:var(--amber); } .pill.bad { background:#3d1212; color:var(--red); } .pill.blue { background:#12283d; color:var(--blue); }
+  ol.steps { list-style:none; padding:0; margin:0; }
+  ol.steps li { padding:7px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; color:var(--mut); font-size:14px; }
+  ol.steps li:last-child { border:0; }
+  ol.steps li.done { color:#fff; } ol.steps li.done::after { content:'✓'; color:var(--green); }
+  ol.steps li.active { color:var(--amber); } ol.steps li.active::after { content:'…'; }
+  .result { text-align:center; font-size:21px; font-weight:700; margin-top:8px; }
+  .result a { color:var(--red); font-size:14px; }
+  .err { color:var(--red); font-size:13px; margin-top:8px; white-space:pre-wrap; }
+  .warn-txt { color:var(--amber); font-size:12px; }
+  .scans { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .scans button { text-align:left; font-size:13px; padding:10px; line-height:1.3; }
+  .scans button small { color:var(--mut); display:block; font-size:11px; }
+  .scans button.sent { background:#123d24; } .scans button.sending { background:#3d2e12; }
+  .scans .full { grid-column:1 / 3; }
+  .toggle { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--mut); margin-top:10px; }
+  .toggle input { width:auto; }
+  #activity { list-style:none; margin:0; padding:0; font-size:13px; max-height:180px; overflow:auto; }
+  #activity li { padding:6px 0; border-bottom:1px solid var(--line); display:flex; gap:8px; }
+  #activity li span:last-child { margin-left:auto; color:var(--mut); }
+  #activity a { color:var(--mut); }
+</style>
+</head>
+<body>
+<main>
+  <h1>📦 Proof-of-<span>Pulse</span></h1>
+  <div class="sub">This phone travels with the package. Its sensor and GPS are a signed witness on Avalanche.</div>
+
+  <details class="card" id="setup">
+    <summary>⚙️ Setup</summary>
+    <label>Contract address</label>
+    <input id="contract" placeholder="0x…">
+    <label>Shipment (policy ID, or <b>latest</b>)</label>
+    <input id="policy" placeholder="latest">
+    <label>Device wallet (this phone's signing key = the oracle)</label>
+    <div class="mono" id="oracleAddr">— none —</div>
+    <div class="mono" id="oracleBal"></div>
+    <div class="row" style="margin-top:8px">
+      <button id="genKey">Generate new</button>
+      <button id="copyAddr">Copy address</button>
+    </div>
+    <label>…or import a private key (Fuji test wallet only)</label>
+    <div class="row"><input id="importKey" placeholder="0x…" type="password"><button id="doImport" style="flex:0 0 auto">Import</button></div>
+    <p class="warn-txt">⚠️ Testnet only. The key stays on this phone (browser storage). Never use a wallet holding real funds.</p>
+    <button id="saveCfg" style="width:100%;margin-top:6px">Save</button>
+  </details>
+
+  <div class="card" id="shipCard" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <b id="tNo" class="mono" style="font-size:14px"></b>
+      <span><span class="pill blue" id="pStage"></span> <span class="pill" id="pStatus"></span></span>
+    </div>
+    <div style="font-size:17px;font-weight:700;margin-top:8px" id="pLabel"></div>
+    <div style="color:var(--mut);font-size:13px;margin-top:2px" id="pRoute"></div>
+    <div class="mono" style="margin-top:6px;color:var(--mut)" id="pMeta"></div>
+  </div>
+
+  <div class="card gauge">
+    <div><span class="gval" id="gval">1.00</span><span class="gunit"> g</span></div>
+    <div class="glabel">Peak <b id="gpeak">0.00</b> g · Payout at <b id="gthr">—</b> g · <span id="motionState" class="pill">sensor off</span></div>
+    <canvas id="spark" width="900" height="180"></canvas>
+  </div>
+
+  <button class="primary" id="arm">Arm sensor</button>
+  <label class="toggle"><input type="checkbox" id="bumps" checked> Also log rough handling on-chain (≥ 60% of payout threshold)</label>
+  <div class="err" id="err"></div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>Drop → payout pipeline</h3>
+    <ol class="steps">
+      <li id="s1">Sensor armed</li>
+      <li id="s2">Impact detected</li>
+      <li id="s3">Signed by device key</li>
+      <li id="s4">Broadcast to Avalanche</li>
+      <li id="s5">Contract paid customer</li>
+    </ol>
+    <div class="result" id="result"></div>
+  </div>
+
+  <div class="card">
+    <h3>Tracking scans (signed, with location)</h3>
+    <div class="scans" id="scans"><div class="full" style="color:var(--mut);font-size:13px">Load a shipment first.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Device activity</h3>
+    <ul id="activity"><li style="color:var(--mut)">Nothing sent yet</li></ul>
+  </div>
+
+  <button class="ghost" id="simulate">Backup: simulate impact (if sensor misbehaves)</button>
+  <button class="ghost" id="reset">Reset / reload shipment</button>
+</main>
+
+<script src="device.js"></script>
+</body>
+</html>
