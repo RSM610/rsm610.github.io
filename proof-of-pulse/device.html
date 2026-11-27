@@ -112,28 +112,28 @@
     <img src="logo.svg?v=5" alt="" width="46" height="46">
     <span class="wm"><b>POP</b><i>Parcel sensor</i></span>
   </header>
-  <p class="intro">Put this phone in the box with the parcel. It feels every bump, and if the parcel gets hit hard enough to break, the customer is refunded automatically.</p>
+  <p class="intro">Pack a POP sensor in the box with the parcel. Any device with a motion sensor works: a small ESP32 tracker, or a spare phone running this page. It feels every bump, and if the parcel gets hit hard enough to break, the customer is refunded automatically.</p>
 
   <details class="card" id="setup">
-    <summary class="step"><span class="num">1</span><h2>Connect this phone</h2><span class="chev">▼</span></summary>
-    <p class="hint">Easiest way: scan the QR code on the seller's tracking page with this phone. It fills everything in for you.</p>
-    <label>This phone's ID</label>
-    <div class="idbox" id="oracleAddr">No phone ID yet</div>
+    <summary class="step"><span class="num">1</span><h2>Connect the sensor</h2><span class="chev">▼</span></summary>
+    <p class="hint">Easiest way: scan the QR code on the seller's tracking page with this device. It fills everything in for you.</p>
+    <label>Sensor ID</label>
+    <div class="idbox" id="oracleAddr">No sensor ID yet</div>
     <div class="fuel" id="oracleBal"></div>
     <div class="row">
-      <button id="genKey">Make a phone ID</button>
-      <button id="copyAddr">Copy phone ID</button>
+      <button id="genKey">Make a sensor ID</button>
+      <button id="copyAddr">Copy sensor ID</button>
     </div>
-    <p class="hint">Send this phone ID to the seller. They link it on their tracking page and send a little "fuel" so the phone can post updates.</p>
+    <p class="hint">Send this sensor ID to the seller. They link it on their tracking page and send a little "fuel" so the sensor can post updates.</p>
     <details style="margin-top:12px">
       <summary class="hint" style="cursor:pointer">Advanced settings</summary>
       <label for="contract">Shipment system address</label>
       <input id="contract" placeholder="0x… (filled in by the QR code)">
       <label for="policy">Which parcel (<b>latest</b> = the newest one)</label>
       <input id="policy" placeholder="latest">
-      <label for="importKey">Use an existing phone key instead</label>
+      <label for="importKey">Use an existing sensor key instead</label>
       <div class="row" style="margin-top:0"><input id="importKey" placeholder="0x…" type="password"><button id="doImport" style="flex:0 0 auto">Use key</button></div>
-      <p class="warn-txt">For testing only. This key stays on this phone; never use one that holds real money.</p>
+      <p class="warn-txt">For testing only. This key stays on this device; never use one that holds real money.</p>
     </details>
     <button id="saveCfg" class="dark" style="width:100%;margin-top:14px">Save</button>
   </details>
@@ -155,7 +155,7 @@
     <div class="glabel">Hardest hit so far <b id="gpeak">0.00</b> g · refund above <b id="gthr">—</b> g · <span id="motionState" class="pill">not watching</span></div>
     <canvas id="spark" width="900" height="180"></canvas>
     <div class="zones"><span>Calm</span><span>Rough handling</span><span>Damage → refund</span></div>
-    <p class="hint">"g" measures how hard the phone is shaken. Lying still is 1 g; a hard drop is 3 g or more.</p>
+    <p class="hint">"g" measures how hard the parcel is shaken. Lying still is 1 g; a hard drop is 3 g or more.</p>
     <button class="big" id="arm" style="margin-top:12px">Start watching the parcel</button>
     <label class="toggle"><input type="checkbox" id="bumps" checked> Also write down rough handling (bumps that aren't hard enough for a refund)</label>
     <div class="err" id="err"></div>
@@ -164,9 +164,9 @@
   <section class="card">
     <div class="step"><span class="num">!</span><h2>What happens when it's dropped</h2></div>
     <ol class="steps">
-      <li id="s1">Phone is watching</li>
+      <li id="s1">Sensor is watching</li>
       <li id="s2">Hard hit detected</li>
-      <li id="s3">Phone signs the reading</li>
+      <li id="s3">Sensor signs the reading</li>
       <li id="s4">Sent to Avalanche</li>
       <li id="s5">Customer refunded</li>
     </ol>
@@ -176,7 +176,7 @@
   <section class="card">
     <div class="step"><span class="num">4</span><h2>Scan at each stop</h2></div>
     <p class="hint" style="margin:0 0 12px">Tap a stop when the parcel reaches it. Everyone tracking the parcel sees it right away.</p>
-    <div class="scans" id="scans"><div class="full hint">Connect this phone first (step 1).</div></div>
+    <div class="scans" id="scans"><div class="full hint">Connect the sensor first (step 1).</div></div>
   </section>
 
   <section class="card">
@@ -184,10 +184,10 @@
     <ul id="activity"><li style="color:#8a7553">Nothing sent yet</li></ul>
   </section>
 
-  <button class="quiet" id="simulate">Demo button: send a hard hit without dropping the phone</button>
+  <button class="quiet" id="simulate">Demo button: send a hard hit without dropping anything</button>
   <button class="quiet" id="reset">Start over with the newest parcel</button>
   <p class="foot"><a href="./">About POP</a> · <a href="dashboard.html">Tracking page</a></p>
 </main>
-<script src="device.js?v=6"></script>
+<script src="device.js?v=7"></script>
 </body>
 </html>

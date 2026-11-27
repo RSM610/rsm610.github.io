@@ -1,4 +1,4 @@
-// Shared helpers for the phone sensor page and the tracking dashboard.
+// Shared helpers for the sensor page and the tracking dashboard.
 (function () {
   if (window.top !== window.self) { document.documentElement.innerHTML = ''; try { window.top.location = window.self.location.href; } catch {} throw new Error('framed'); }
   const FUJI = { rpc: 'https://api.avax-test.network/ext/bc/C/rpc', chainId: 43113, hex: '0xa869', explorer: 'https://testnet.snowtrace.io' };

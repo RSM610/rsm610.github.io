@@ -107,18 +107,18 @@ $('useAddr').onclick = async () => {
 };
 $('deploy').onclick = () => run('Deploy', async () => {
   const oracle = $('oracleIn').value.trim();
-  if (!ethers.isAddress(oracle)) throw new Error('Enter the phone device address first.');
+  if (!ethers.isAddress(oracle)) throw new Error('Enter the sensor ID first.');
   const art = await POP.loadArtifact();
   const c = await new ethers.ContractFactory(art.abi, art.bytecode, await getSigner()).deploy(oracle, { value: ethers.parseEther($('poolIn').value || '0') });
   log('deploy tx ' + c.deploymentTransaction().hash);
   await c.waitForDeployment(); const a = await c.getAddress(); setContract(a); return a;
 });
 $('setOracle').onclick = () => run('Set oracle', async () => {
-  const o = $('oracleIn').value.trim(); if (!ethers.isAddress(o)) throw new Error('Invalid device address');
+  const o = $('oracleIn').value.trim(); if (!ethers.isAddress(o)) throw new Error('That sensor ID doesn\'t look right');
   await (await writable().setOracle(o)).wait(); return short(o);
 });
-$('sendGas').onclick = () => run('Send gas to device', async () => {
-  const o = $('oracleIn').value.trim() || (C && await C.oracle()); if (!ethers.isAddress(o)) throw new Error('Enter the device address');
+$('sendGas').onclick = () => run('Send fuel to sensor', async () => {
+  const o = $('oracleIn').value.trim() || (C && await C.oracle()); if (!ethers.isAddress(o)) throw new Error('Enter the sensor ID');
   await (await (await getSigner()).sendTransaction({ to: o, value: ethers.parseEther($('gasIn').value) })).wait(); return short(o);
 });
 $('fund').onclick = () => run('Fund pool', async () => { await (await writable().fund({ value: ethers.parseEther($('fundIn').value) })).wait(); return $('fundIn').value + ' AVAX'; });
@@ -233,7 +233,7 @@ async function render() {
   $('dCreated').textContent = 'Booked ' + fmtTime(Number(p.createdAt));
   $('dHead').textContent = v.head; $('dHead').className = 'headline ' + v.cls;
   const lastScan = [...evs].reverse().find(e => e.name === 'Checkpoint');
-  $('dSub').textContent = lastScan ? `Last scan: ${lastScan.args.place} · ${fmtTime(tsOf(lastScan))}` : 'Waiting for first scan from the package device';
+  $('dSub').textContent = lastScan ? `Last scan: ${lastScan.args.place} · ${fmtTime(tsOf(lastScan))}` : 'Waiting for the first scan from the parcel\'s sensor';
 
   // Stepper (with damage marker at the stage where the breach happened)
   const breach = evs.find(e => e.name === 'Impact' && e.args.breached);
@@ -263,7 +263,7 @@ function renderDamage(p, evs, thr, peakG) {
   $('grade').textContent = grade; $('grade').style.color = col; $('gradeSub').textContent = sub;
   const max = thr * 1.6;
   $('needle').style.left = `calc(${Math.min(peakG / max, 1) * 100}% - 2px)`;
-  $('meter').style.background = `linear-gradient(90deg,#1f6f43 0%,#1f6f43 ${60 / 1.6}%,#8a6a1c ${60 / 1.6}%,#8a6a1c ${100 / 1.6}%,#7a1f20 ${100 / 1.6}%)`;
+  $('meter').style.background = `linear-gradient(90deg,#a9d8b8 0%,#a9d8b8 ${60 / 1.6}%,#f3d27a ${60 / 1.6}%,#f3d27a ${100 / 1.6}%,#f1a39b ${100 / 1.6}%)`;
   $('labThr').textContent = `payout ${thr.toFixed(1)} g`; $('labRough').textContent = `rough ${(thr * 0.6).toFixed(1)} g`;
   $('stPeak').textContent = peakG ? peakG.toFixed(2) + ' g' : '—'; $('stRough').textContent = rough; $('stBreach').textContent = breaches;
   $('stBreach').style.color = breaches ? 'var(--red)' : ''; $('stRough').style.color = rough ? 'var(--amber)' : '';
@@ -276,9 +276,9 @@ function renderDamage(p, evs, thr, peakG) {
   impacts.forEach((e, i) => {
     const g = Number(e.args.milliG) / 1000, h = Math.min(g / max, 1) * (H - 14), x = 6 + i * ((W - 10) / n);
     svg += `<rect x="${x}" y="${H - h}" width="${bw}" height="${h}" rx="4" fill="${e.args.breached ? '#E84142' : '#f5a623'}"/>`;
-    svg += `<text x="${x + bw / 2}" y="${H - h - 3}" fill="#ccc" font-size="10" text-anchor="middle">${g.toFixed(1)}</text>`;
+    svg += `<text x="${x + bw / 2}" y="${H - h - 3}" fill="#3a2a14" font-size="10" text-anchor="middle">${g.toFixed(1)}</text>`;
   });
-  if (!impacts.length) svg += `<text x="${W / 2}" y="${H / 2}" fill="#666" font-size="12" text-anchor="middle">no impact readings yet</text>`;
+  if (!impacts.length) svg += `<text x="${W / 2}" y="${H / 2}" fill="#8a7553" font-size="12" text-anchor="middle">no impact readings yet</text>`;
   $('bars').innerHTML = svg;
 }
 
@@ -334,7 +334,7 @@ let map = null, layer = null;
 function renderMap(p, evs, id) {
   if (!map) {
     map = L.map('map', { zoomControl: true, attributionControl: true }).setView([30.4, 69.3], 5);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 18, subdomains: 'abcd',
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 18, subdomains: 'abcd',
       attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }).addTo(map);
     layer = L.layerGroup().addTo(map);
   }

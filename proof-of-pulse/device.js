@@ -14,7 +14,7 @@ let peak = 0, sessionPeak = 0, samples = [], t0 = 0, freefallAt = 0, lastBump = 
 function loadWallet() {
   const k = store.get('oracleKey');
   wallet = k ? new ethers.Wallet(k, provider) : null;
-  $('oracleAddr').textContent = wallet ? wallet.address : 'No phone ID yet. Tap "Make a phone ID".';
+  $('oracleAddr').textContent = wallet ? wallet.address : 'No sensor ID yet. Tap "Make a sensor ID".';
   refreshBalance();
 }
 async function refreshBalance() {
@@ -30,7 +30,7 @@ if (!store.get('contract') || !store.get('oracleKey')) $('setup').open = true;
 loadWallet();
 
 $('genKey').onclick = () => {
-  if (wallet && !confirm('Make a new phone ID? The old one stops working until the seller links the new one on their tracking page.')) return;
+  if (wallet && !confirm('Make a new sensor ID? The old one stops working until the seller links the new one on their tracking page.')) return;
   store.set('oracleKey', ethers.Wallet.createRandom().privateKey); loadWallet(); nonce = null;
 };
 $('copyAddr').onclick = () => wallet && navigator.clipboard?.writeText(wallet.address).then(() => $('copyAddr').textContent = 'Copied ✓');
@@ -74,12 +74,12 @@ function drawSpark() {
 async function loadShipment() {
   ABI = ABI || (await POP.loadArtifact()).abi; iface = iface || new ethers.Interface(ABI);
   const addr = store.get('contract');
-  if (!ethers.isAddress(addr || '')) throw new Error('This phone isn\'t connected yet. Scan the QR code on the seller\'s tracking page (step 1).');
-  if (!wallet) throw new Error('Make a phone ID first (step 1).');
+  if (!ethers.isAddress(addr || '')) throw new Error('This sensor isn\'t connected yet. Scan the QR code on the seller\'s tracking page (step 1).');
+  if (!wallet) throw new Error('Make a sensor ID first (step 1).');
   contract = new ethers.Contract(addr, ABI, provider);
   const [oracle, count] = await Promise.all([contract.oracle(), contract.policyCount()]);
   if (oracle.toLowerCase() !== wallet.address.toLowerCase())
-    throw new Error(`This phone isn't linked to the shipment system yet.\nAsk the seller to paste this phone ID on their tracking page (Setup → Device address → "Set oracle only").\nPhone ID: ${wallet.address}`);
+    throw new Error(`This sensor isn't linked to the shipment system yet.\nAsk the seller to paste this sensor ID on their tracking page (Setup → Sensor ID → "Set oracle only").\nSensor ID: ${wallet.address}`);
   if (count === 0n) throw new Error('No parcels booked yet. The seller books one on the tracking page.');
   const p = store.get('policy') || 'latest';
   policyId = p === 'latest' ? count - 1n : BigInt(p);
@@ -122,7 +122,7 @@ function renderScans() {
     box.appendChild(b);
   });
   const g = document.createElement('button');
-  g.className = 'full'; g.innerHTML = '📍 Scan where I am now<small>Uses this phone\'s real location</small>';
+  g.className = 'full'; g.innerHTML = '📍 Scan where I am now<small>Uses this device\'s real location</small>';
   g.disabled = delivered;
   g.onclick = () => doScan({ stage: Math.max(2, Math.min(3, Number(policy.stage) || 2)), title: '📍 Live GPS', place: 'Live GPS fix' }, g, true);
   box.appendChild(g);
@@ -158,7 +158,7 @@ let nonce = null, txBase = null, queue = Promise.resolve();
 async function prewarm() {
   const [n, fee, net, bal] = await Promise.all([
     provider.getTransactionCount(wallet.address, 'pending'), provider.getFeeData(), provider.getNetwork(), provider.getBalance(wallet.address)]);
-  if (bal === 0n) throw new Error(`This phone has no fuel to send updates.\nAsk the seller to press "Send AVAX to device" on their tracking page.`);
+  if (bal === 0n) throw new Error(`This sensor has no fuel to send updates.\nAsk the seller to press "Send AVAX to sensor" on their tracking page.`);
   const maxFee = (fee.maxFeePerGas ?? fee.gasPrice) * 2n, prio = fee.maxPriorityFeePerGas ?? 1n;
   nonce = n;
   txBase = { chainId: net.chainId, type: 2, gasLimit: 300000n, maxFeePerGas: maxFee, maxPriorityFeePerGas: prio < maxFee ? prio : maxFee };
@@ -256,7 +256,7 @@ async function startSensor() {
     const r = await DeviceMotionEvent.requestPermission(); // iPhone: must run inside the tap
     if (r !== 'granted') throw new Error('Movement access was blocked. Allow it and try again.');
   }
-  if (!window.isSecureContext) throw new Error('Open this page from its https:// link so the phone can sense movement.');
+  if (!window.isSecureContext) throw new Error('Open this page from its https:// link so the sensor can sense movement.');
   if (!listening) { window.addEventListener('devicemotion', e => { gotSample = true; onMotion(e); }); listening = true; }
 }
 
@@ -271,7 +271,7 @@ $('arm').onclick = async () => {
     await prewarm();
     resetSteps(); sessionPeak = 0; state = 'armed'; step(1, 'done');
     $('arm').textContent = '👀 Watching… the parcel is on its way';
-    setTimeout(() => { if (!gotSample) showErr('This phone isn\'t sending movement data. Open this page in Chrome, or use the demo button at the bottom.'); }, 1500);
+    setTimeout(() => { if (!gotSample) showErr('This device isn\'t sending movement data. Open this page in Chrome on a device with a motion sensor, or use the demo button at the bottom.'); }, 1500);
   } catch (e) {
     $('arm').disabled = false; $('arm').textContent = 'Start watching the parcel'; showErr('❌ ' + errMsg(e));
   }
