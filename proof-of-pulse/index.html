@@ -9,7 +9,7 @@
 <meta name="description" content="A sensor rides inside the parcel. If it gets dropped hard enough, the insurance pays the customer on Avalanche within seconds. No claim form.">
 <script src="vendor/qrcode.js?v=5"></script>
 <link rel="icon" href="logo.svg?v=5" type="image/svg+xml">
-<link rel="stylesheet" href="landing.css?v=8">
+<link rel="stylesheet" href="landing.css?v=9">
 </head>
 <body>
 
@@ -162,14 +162,13 @@
     </div>
     <div class="why-col" data-px="-0.05">
       <h2>What you can check yourself</h2>
-      <div class="tag">
-        <svg class="string" viewBox="0 0 120 70" aria-hidden="true"><path d="M60 64 C58 40 30 30 26 2" fill="none" stroke="#7a5a30" stroke-width="3" stroke-linecap="round"/><path d="M60 64 C64 42 92 36 98 4" fill="none" stroke="#7a5a30" stroke-width="3" stroke-linecap="round"/></svg>
-        <span class="hole" aria-hidden="true"></span>
-        <ul class="checks">
-          <li><span class="tick" aria-hidden="true"></span><div><b>The payout rule is public code</b>A smart contract on Avalanche holds the pool and pays out above the agreed impact level. Anyone can read it.</div></li>
-          <li><span class="tick" aria-hidden="true"></span><div><b>Only the registered sensor can report</b>Every scan and impact reading is signed by the sensor's own key. Readings from anywhere else are rejected.</div></li>
-          <li><span class="tick" aria-hidden="true"></span><div><b>Every line of tracking is a transaction</b>Each entry on the tracking page links to its record on the Avalanche explorer.</div></li>
-        </ul>
+      <div class="stickies">
+        <div class="sticky y"><span class="tape-piece a" aria-hidden="true"></span><span class="check" aria-hidden="true"></span>
+          <b>The payout rule is public code</b><p>A smart contract on Avalanche holds the pool and pays out above the agreed impact level. Anyone can read it.</p></div>
+        <div class="sticky b"><span class="tape-piece b" aria-hidden="true"></span><span class="check" aria-hidden="true"></span>
+          <b>Only the registered sensor can report</b><p>Every scan and impact reading is signed by the sensor's own key. Readings from anywhere else are rejected.</p></div>
+        <div class="sticky p"><span class="tape-piece a" aria-hidden="true"></span><span class="check" aria-hidden="true"></span>
+          <b>Every line of tracking is a transaction</b><p>Each entry on the tracking page links to its record on the Avalanche explorer.</p></div>
       </div>
     </div>
   </section>
@@ -198,6 +197,6 @@
   <span class="made">Built at BASECAMP 2026 on Avalanche</span>
 </footer>
 
-<script src="landing.js?v=8"></script>
+<script src="landing.js?v=9"></script>
 </body>
 </html>

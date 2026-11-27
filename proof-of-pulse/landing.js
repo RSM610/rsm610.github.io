@@ -119,10 +119,12 @@ if (window.isSecureContext && 'DeviceMotionEvent' in window && typeof DeviceMoti
   kick();
 })();
 
-// ---------- easter egg: click a piece of tape and the box cutter snips it ----------
+// ---------- easter egg: one click and the box cutter slices the tape along its length ----------
 (function () {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const TAPES = '.tape, .tape-piece, .tape-divider span, .band';
+  const KNIFE = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -3 48 18"><path d="M0 4 L12 4 L12 9 L5 9 Z" fill="#E3E8EC" stroke="#0E1730" stroke-width="1.1" stroke-linejoin="round"/><path d="M4 4 L9 9" stroke="#8a949c" stroke-width=".8"/><path d="M8 4 L13 9" stroke="#8a949c" stroke-width=".8"/><rect x="11" y="3" width="5" height="7" rx="1" fill="#A7B0B8" stroke="#0E1730" stroke-width="1.1"/><rect x="15" y="1.6" width="29" height="9.8" rx="3" fill="#1F3A6E" stroke="#0E1730" stroke-width="1.3"/><rect x="19" y="7.6" width="21" height="3.8" rx="1.6" fill="#0E1730"/><path d="M17 3.4 H41" stroke="#4E6FAE" stroke-width="1" stroke-linecap="round"/><rect x="21" y="-0.4" width="7" height="3.4" rx="1" fill="#FFC21A" stroke="#0E1730" stroke-width=".8"/></svg>') + '")';
+  let busy = false;
   function tapeAt(x, y) {
     let best = null, bestArea = Infinity;
     for (const el of document.querySelectorAll(TAPES)) {
@@ -132,34 +134,54 @@ if (window.isSecureContext && 'DeviceMotionEvent' in window && typeof DeviceMoti
     }
     return best;
   }
-  function snip(el, x, y) {
-    el.dataset.cut = '1';
-    const r = el.getBoundingClientRect(), long = r.width > 400;
-    const f = Math.max(.15, Math.min(.85, (x - r.left) / r.width));
-    const base = getComputedStyle(el).transform; const b = base === 'none' ? '' : base + ' ';
-    const mark = document.createElement('span'); mark.className = 'snip-mark'; mark.style.left = x + 'px'; mark.style.top = y + 'px';
-    document.body.appendChild(mark);
-    mark.animate([{ opacity: 1, transform: 'rotate(-58deg) scaleX(.2)' }, { opacity: 1, transform: 'rotate(-58deg) scaleX(1.2)', offset: .4 }, { opacity: 0, transform: 'rotate(-58deg) scaleX(1.2)' }], { duration: 420, easing: 'ease-out' }).onfinish = () => mark.remove();
-    const halves = [['left', `inset(0 ${(1 - f) * 100}% 0 0)`, '0% 50%', long ? -3 : -16], ['right', `inset(0 0 0 ${f * 100}%)`, '100% 50%', long ? 3 : 14]].map(([side, clip, origin, rot]) => {
+  function cut(el) {
+    busy = true; el.dataset.cut = '1';
+    const cs = getComputedStyle(el), m = cs.transform === 'none' ? null : new DOMMatrix(cs.transform);
+    const ang = m ? Math.atan2(m.b, m.a) : 0;                       // the tape's own angle
+    const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const L = el.offsetWidth, ux = Math.cos(ang), uy = Math.sin(ang);
+    // the cut runs through the middle of the tape, end to end (trimmed to the screen for long strips)
+    let t0 = -L / 2, t1 = L / 2;
+    if (Math.abs(ux) > .2) { t0 = Math.max(t0, (8 - cx) / ux); t1 = Math.min(t1, (innerWidth - 8 - cx) / ux); }
+    const sx = cx + ux * t0, sy = cy + uy * t0, len = t1 - t0;
+    const dur = reduce.matches ? 0 : Math.max(380, Math.min(1100, len * 0.9));
+    const line = document.createElement('div'); line.className = 'cut-line';
+    Object.assign(line.style, { left: sx + 'px', top: (sy - 1.25) + 'px', width: len + 'px', transform: `rotate(${ang}rad) scaleX(0)` });
+    const knife = document.createElement('div'); knife.className = 'cut-knife'; knife.style.backgroundImage = KNIFE;
+    document.body.append(line, knife);
+    const deg = ang * 180 / Math.PI;
+    // the blade tip leads; the knife rides the cut line from one end of the tape to the other
+    const kf = [0, 1].map(f => ({ left: (sx + ux * (len * f - 36)) + 'px', top: (sy + uy * (len * f - 36)) + 'px', transform: `rotate(${deg + 180}deg)` }));
+    knife.animate(kf, { duration: dur, easing: 'cubic-bezier(.45,0,.4,1)', fill: 'forwards' });
+    const grow = line.animate([{ transform: `rotate(${ang}rad) scaleX(0)` }, { transform: `rotate(${ang}rad) scaleX(1)` }], { duration: dur, easing: 'cubic-bezier(.45,0,.4,1)', fill: 'forwards' });
+    grow.onfinish = () => {
+      knife.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).onfinish = () => knife.remove();
+      line.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }).onfinish = () => line.remove();
+      split(el, cs.transform === 'none' ? '' : cs.transform + ' ', L > 400);
+    };
+  }
+  function split(el, b, long) {
+    const halves = [['top', 'inset(0 0 50% 0)', -1], ['bottom', 'inset(50% 0 0 0)', 1]].map(([side, clip, dir]) => {
       const h = el.cloneNode(true); h.classList.add('snip-half'); h.removeAttribute('data-cut');
-      h.style.clipPath = clip; h.style.transformOrigin = origin; el.after(h);
-      if (!reduce.matches) h.animate([{ transform: b + 'translate(0,0) rotate(0deg)', opacity: 1 },
-        { transform: b + `translate(${side === 'left' ? -4 : 4}px, ${long ? 26 : 10}px) rotate(${rot * .6}deg)`, opacity: 1, offset: .45 },
-        { transform: b + `translate(${side === 'left' ? -10 : 10}px, ${long ? 70 : 46}px) rotate(${rot}deg)`, opacity: 0 }],
-        { duration: long ? 1300 : 900, easing: 'cubic-bezier(.4,0,.7,1)', fill: 'forwards' });
+      h.style.clipPath = clip; h.style.transformOrigin = side === 'top' ? '50% 0' : '50% 100%'; el.after(h);
+      const lift = dir < 0 ? (long ? -18 : -14) : (long ? 60 : 40), tilt = dir < 0 ? -4 : 6;
+      if (!reduce.matches) h.animate([{ transform: b + 'translateY(0) rotate(0deg)', opacity: 1 },
+        { transform: b + `translateY(${lift * .35}px) rotate(${tilt * .4}deg)`, opacity: 1, offset: .35 },
+        { transform: b + `translateY(${lift}px) rotate(${tilt}deg)`, opacity: 0 }],
+        { duration: long ? 1200 : 850, easing: 'cubic-bezier(.4,0,.7,1)', fill: 'forwards' });
       else h.style.opacity = '0';
       return h;
     });
-    el.style.visibility = 'hidden';
+    el.style.visibility = 'hidden'; busy = false;
     setTimeout(() => {   // a fresh strip of tape goes back on
       halves.forEach(h => h.remove());
       el.style.visibility = ''; delete el.dataset.cut;
       if (!reduce.matches) el.animate([{ opacity: 0, transform: b + 'scaleX(.6)' }, { opacity: 1, transform: b + 'scaleX(1)' }], { duration: 380, easing: 'ease-out' });
-    }, 4500);
+    }, 4200);
   }
   document.addEventListener('click', e => {
-    if (e.target.closest('a, button, input, textarea, select')) return;
+    if (busy || e.target.closest('a, button, input, textarea, select')) return;
     const t = tapeAt(e.clientX, e.clientY);
-    if (t) snip(t, e.clientX, e.clientY);
+    if (t) cut(t);
   });
 })();

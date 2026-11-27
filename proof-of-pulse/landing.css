@@ -243,20 +243,27 @@
   .sheet p:last-child { margin-bottom:0; }
   .sheet mark { color:inherit; padding:0; background:linear-gradient(100deg, rgba(255,214,40,0) 0, rgba(255,214,40,.8) 3%, rgba(255,205,30,.7) 97%, rgba(255,205,30,0) 100%) 0 78% / 100% 62% no-repeat; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
 
-  .tag { position:relative; background:#F2DFB2; padding:78px 30px 30px; border-radius:8px; transform:rotate(1.4deg);
-    clip-path:polygon(16% 0, 84% 0, 100% 9%, 100% 100%, 0 100%, 0 9%);
-    box-shadow:inset 0 0 0 2px rgba(122,90,48,.35); filter:drop-shadow(0 16px 14px rgba(60,35,10,.45)); }
-  .tag .hole { position:absolute; left:50%; top:24px; width:26px; height:26px; margin-left:-13px; border-radius:50%; background:#B8925F; box-shadow:0 0 0 6px #E4CC94, 0 0 0 8px rgba(122,90,48,.45); }
-  .tag .string { position:absolute; left:50%; top:-28px; width:120px; height:70px; margin-left:-60px; }
-  .checks { list-style:none; padding:0; margin:0; }
-  .checks li { display:flex; gap:16px; padding:16px 0; border-top:1.5px dashed rgba(90,60,20,.45); }
-  .checks li:first-child { border-top:0; padding-top:0; }
-  .checks b { display:block; font-stretch:75%; font-size:21px; margin-bottom:2px; }
-  .tick { flex:none; width:28px; height:28px; margin-top:2px; border:2.5px solid #1B2A4A; border-radius:5px; background:#FFFEF6; position:relative; }
-  .tick::after { content:''; position:absolute; left:7px; top:1px; width:9px; height:17px; border:solid #1B2A4A; border-width:0 4px 4px 0; transform:rotate(42deg); }
-  @media (max-width:900px) { .sheet { padding-left:56px; } .tag { padding:74px 22px 24px; } }
+  @media (max-width:900px) { .sheet { padding-left:56px; } }
 
   /* ---------- easter egg: snip the tape with the box cutter ---------- */
   .tape, .tape-piece, .tape-divider span { pointer-events:auto; cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22 viewBox=%220 0 48 48%22%3E%3Cg transform=%22translate%2810.6 0.8%29 scale%281.18%29 rotate%2845%29%22%3E%3Cpath d=%22M0 4 L12 4 L12 9 L5 9 Z%22 fill=%22%23E3E8EC%22 stroke=%22%230E1730%22 stroke-width=%221.1%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M4 4 L9 9%22 stroke=%22%238a949c%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M8 4 L13 9%22 stroke=%22%238a949c%22 stroke-width=%22.8%22/%3E%3Crect x=%2211%22 y=%223%22 width=%225%22 height=%227%22 rx=%221%22 fill=%22%23A7B0B8%22 stroke=%22%230E1730%22 stroke-width=%221.1%22/%3E%3Crect x=%2215%22 y=%221.6%22 width=%2229%22 height=%229.8%22 rx=%223%22 fill=%22%231F3A6E%22 stroke=%22%230E1730%22 stroke-width=%221.3%22/%3E%3Crect x=%2219%22 y=%227.6%22 width=%2221%22 height=%223.8%22 rx=%221.6%22 fill=%22%230E1730%22/%3E%3Cpath d=%22M17 3.4 H41%22 stroke=%22%234E6FAE%22 stroke-width=%221%22 stroke-linecap=%22round%22/%3E%3Crect x=%2221%22 y=%22-0.4%22 width=%227%22 height=%223.4%22 rx=%221%22 fill=%22%23FFC21A%22 stroke=%22%230E1730%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M23 0.2v2.2M25 0.2v2.2M27 0.2v2.2%22 stroke=%22%238a6a00%22 stroke-width=%22.7%22/%3E%3C/g%3E%3C/svg%3E") 7 4, pointer; }
   .snip-half { pointer-events:none !important; }
-  .snip-mark { position:fixed; width:46px; height:4px; margin:-2px 0 0 -23px; background:#1B2A4A; border-radius:2px; z-index:2000; pointer-events:none; transform:rotate(-58deg); }
+  .snip-mark-old { position:fixed; width:46px; height:4px; margin:-2px 0 0 -23px; background:#1B2A4A; border-radius:2px; z-index:2000; pointer-events:none; transform:rotate(-58deg); }
+
+  /* ---------- sticky notes for "What you can check yourself" ---------- */
+  .stickies { display:flex; flex-direction:column; gap:22px; padding-top:6px; }
+  .sticky { position:relative; padding:26px 26px 24px 70px; border-radius:2px 2px 26px 2px / 2px 2px 14px 2px;
+    box-shadow:0 1px 0 rgba(0,0,0,.06), 6px 14px 18px -10px rgba(60,35,10,.55); }
+  .sticky.y { background:linear-gradient(170deg, #FFF6A9, #FBE97A); transform:rotate(-1.6deg); margin-right:40px; }
+  .sticky.b { background:linear-gradient(170deg, #DCEBFF, #C6DDFB); transform:rotate(1.3deg); margin-left:40px; }
+  .sticky.p { background:linear-gradient(170deg, #FFE0D6, #FBCDBE); transform:rotate(-.8deg); margin-right:20px; }
+  .sticky .tape-piece { top:-13px; left:50%; margin-left:-46px; }
+  .sticky b { display:block; font-stretch:75%; font-weight:850; font-size:22px; line-height:1.1; margin-bottom:6px; }
+  .sticky p { margin:0; font-size:16px; line-height:1.5; max-width:none; }
+  .sticky .check { position:absolute; left:22px; top:26px; width:30px; height:30px; border:3px solid #1B2A4A; border-radius:50%; }
+  .sticky .check::after { content:''; position:absolute; left:8px; top:2px; width:8px; height:15px; border:solid #1B2A4A; border-width:0 3.5px 3.5px 0; transform:rotate(42deg); }
+  @media (max-width:900px) { .sticky.y, .sticky.b, .sticky.p { margin-left:0; margin-right:0; } }
+
+  /* ---------- the cutting animation ---------- */
+  .cut-line { position:fixed; height:2.5px; background:#1B2A4A; transform-origin:0 50%; z-index:2000; pointer-events:none; border-radius:2px; box-shadow:0 0 0 1px rgba(255,255,255,.35); }
+  .cut-knife { position:fixed; width:84px; height:84px; margin:-42px 0 0 -42px; z-index:2001; pointer-events:none; background-size:contain; background-repeat:no-repeat; }
