@@ -102,7 +102,7 @@ $('useAddr').onclick = async () => {
   try {
     if ((await reader.getCode(a)) === '0x') return log('✗ No contract at that address on this network. Check Remix deployed to Fuji (Core in Testnet Mode).');
     await new ethers.Contract(a, ABI, reader).deployBlock();
-  } catch { return log('✗ That contract is not Proof-of-Pulse. Deploy contracts/ProofOfPulse.sol from this zip in Remix, unchanged.'); }
+  } catch { return log('✗ That contract is not the POP (Proof-of-Pulse) contract. Deploy contracts/ProofOfPulse.sol from this zip in Remix, unchanged.'); }
   setContract(a); log('✓ Using contract ' + a);
 };
 $('deploy').onclick = () => run('Deploy', async () => {

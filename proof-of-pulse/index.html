@@ -5,16 +5,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; img-src 'self' data:; connect-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Proof-of-Pulse: parcels that file their own claim</title>
+<title>POP | Proof-of-Pulse: parcels that file their own claim</title>
 <meta name="description" content="A sensor rides inside the parcel. If it gets dropped hard enough, the insurance pays the customer on Avalanche within seconds. No claim form.">
 <script src="vendor/qrcode.js?v=5"></script>
 <link rel="icon" href="logo.svg?v=5" type="image/svg+xml">
-<link rel="stylesheet" href="landing.css?v=9">
+<link rel="stylesheet" href="landing.css?v=10">
 </head>
 <body>
 
 <header class="bar">
-  <a class="mark" href="./"><img src="logo.svg?v=5" alt="" width="40" height="40"><span>Proof-of-Pulse</span></a>
+  <a class="mark" href="./" aria-label="POP, Proof-of-Pulse"><img src="logo.svg?v=5" alt="" width="40" height="40"><span class="wm"><b>POP</b><small>Proof-of-Pulse</small></span></a>
   <nav>
     <a href="dashboard.html">Track a parcel</a>
     <a href="device.html" class="hide-sm">Use this phone as the sensor</a>
@@ -105,7 +105,7 @@
         <li data-n="1" class="stop s1" role="listitem" data-px="0.10">
           <article class="receipt tl">
             <span class="tape-piece a" aria-hidden="true"></span>
-            <header><span class="r-brand">PROOF-OF-PULSE</span><span>STOP 01 / 04</span><span class="r-place">LAHORE</span></header>
+            <header><span class="r-brand">POP</span><span class="r-sub">PROOF-OF-PULSE</span><span>STOP 01 / 04</span><span class="r-place">LAHORE</span></header>
             <h3>Booked and insured</h3>
             <p>The seller pays a small premium. The full cover is locked in the pool before the parcel moves.</p>
             <div class="r-rows"><div class="ln"><span>Premium</span><span>5%</span></div><div class="ln"><span>Cover locked</span><span>0.1 AVAX</span></div><div class="ln"><span>Status</span><span>INSURED</span></div></div>
@@ -116,7 +116,7 @@
         <li data-n="2" class="stop s2" role="listitem" data-px="-0.06">
           <article class="receipt tr">
             <span class="tape-piece b" aria-hidden="true"></span>
-            <header><span class="r-brand">PROOF-OF-PULSE</span><span>STOP 02 / 04</span><span class="r-place">BAHAWALPUR HUB</span></header>
+            <header><span class="r-brand">POP</span><span class="r-sub">PROOF-OF-PULSE</span><span>STOP 02 / 04</span><span class="r-place">BAHAWALPUR HUB</span></header>
             <h3>Scanned on the way</h3>
             <p>The sensor signs where the parcel is. Seller and customer see the same history.</p>
             <div class="r-rows"><div class="ln"><span>Scan</span><span>signed</span></div><div class="ln"><span>Location</span><span>Bahawalpur</span></div><div class="ln"><span>Edits allowed</span><span>none</span></div></div>
@@ -127,7 +127,7 @@
         <li data-n="!" class="stop s3 hit" role="listitem" data-px="0.14">
           <article class="receipt tl">
             <span class="tape-piece a" aria-hidden="true"></span>
-            <header><span class="r-brand">PROOF-OF-PULSE</span><span>STOP 03 / 04</span><span class="r-place">NEAR RAHIM YAR KHAN</span></header>
+            <header><span class="r-brand">POP</span><span class="r-sub">PROOF-OF-PULSE</span><span>STOP 03 / 04</span><span class="r-place">NEAR RAHIM YAR KHAN</span></header>
             <h3>Dropped. Refund paid.</h3>
             <p>A 3.4 g hit beats the 2.5 g trigger. The same transaction pays the customer.</p>
             <div class="r-rows"><div class="ln"><span>Impact</span><span>3.4 g</span></div><div class="ln"><span>Trigger</span><span>2.5 g</span></div><div class="ln"><span>Refund</span><span>0.1 AVAX</span></div></div><span class="r-stamp">PAID</span>
@@ -138,7 +138,7 @@
         <li data-n="4" class="stop s4" role="listitem" data-px="-0.04">
           <article class="receipt tr">
             <span class="tape-piece b" aria-hidden="true"></span>
-            <header><span class="r-brand">PROOF-OF-PULSE</span><span>STOP 04 / 04</span><span class="r-place">KARACHI</span></header>
+            <header><span class="r-brand">POP</span><span class="r-sub">PROOF-OF-PULSE</span><span>STOP 04 / 04</span><span class="r-place">KARACHI</span></header>
             <h3>Delivered</h3>
             <p>The box arrives broken, but the money is already in the customer's Core wallet.</p>
             <div class="r-rows"><div class="ln"><span>Claim forms</span><span>0</span></div><div class="ln"><span>Refund</span><span>already paid</span></div><div class="ln"><span>Policy</span><span>closed</span></div></div>
@@ -149,7 +149,7 @@
     </div>
   </section>
 
-  <div class="tape-divider" aria-hidden="true"><span class="t1">FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; </span><span class="t2">FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY PROOF-OF-PULSE &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; </span></div>
+  <div class="tape-divider" aria-hidden="true"><span class="t1">FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY POP &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY POP &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY POP &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY POP &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY POP &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY POP &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; </span><span class="t2">FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY POP &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY POP &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY POP &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY POP &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY POP &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; FRAGILE &nbsp;·&nbsp; HANDLE WITH CARE &nbsp;·&nbsp; INSURED BY POP &nbsp;·&nbsp; THIS SIDE UP &nbsp;·&nbsp; </span></div>
 
   <section class="why">
     <div class="why-col" data-px="0.05">
@@ -188,7 +188,7 @@
 </dialog>
 
 <footer>
-  <a class="mark" href="./"><img src="logo.svg?v=5" alt="" width="34" height="34"><span>Proof-of-Pulse</span></a>
+  <a class="mark" href="./" aria-label="POP, Proof-of-Pulse"><img src="logo.svg?v=5" alt="" width="34" height="34"><span class="wm"><b>POP</b><small>Proof-of-Pulse</small></span></a>
   <nav>
     <a href="dashboard.html">Track a parcel</a>
     <a href="device.html">Use this phone as the sensor</a>
