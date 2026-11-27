@@ -106,7 +106,10 @@ if (window.isSecureContext && 'DeviceMotionEvent' in window && typeof DeviceMoti
       const centre = r.top + r.height / 2 - it.y;           // position without our own offset
       const d = centre - vh / 2;
       if (centre < -vh || centre > vh * 2) continue;        // off screen: skip
-      it.y = reduce.matches || (small && it.el.classList.contains('stop')) ? 0 : -d * it.k * (small ? 0.4 : 1);
+      const isStop = it.el.classList.contains('stop');
+      let y = reduce.matches || (small && isStop) ? 0 : -d * it.k * (small ? 0.4 : 1);
+      if (isStop) y = Math.max(-28, Math.min(34, y));   // never drift into the heading above
+      it.y = y;
       it.el.style.transform = `translate3d(0, ${it.y.toFixed(1)}px, 0)`;
     }
   }
@@ -114,4 +117,49 @@ if (window.isSecureContext && 'DeviceMotionEvent' in window && typeof DeviceMoti
   window.addEventListener('scroll', kick, { passive: true });
   window.addEventListener('resize', kick);
   kick();
+})();
+
+// ---------- easter egg: click a piece of tape and the box cutter snips it ----------
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const TAPES = '.tape, .tape-piece, .tape-divider span, .band';
+  function tapeAt(x, y) {
+    let best = null, bestArea = Infinity;
+    for (const el of document.querySelectorAll(TAPES)) {
+      if (el.dataset.cut || el.classList.contains('snip-half')) continue;
+      const r = el.getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && r.width * r.height < bestArea) { best = el; bestArea = r.width * r.height; }
+    }
+    return best;
+  }
+  function snip(el, x, y) {
+    el.dataset.cut = '1';
+    const r = el.getBoundingClientRect(), long = r.width > 400;
+    const f = Math.max(.15, Math.min(.85, (x - r.left) / r.width));
+    const base = getComputedStyle(el).transform; const b = base === 'none' ? '' : base + ' ';
+    const mark = document.createElement('span'); mark.className = 'snip-mark'; mark.style.left = x + 'px'; mark.style.top = y + 'px';
+    document.body.appendChild(mark);
+    mark.animate([{ opacity: 1, transform: 'rotate(-58deg) scaleX(.2)' }, { opacity: 1, transform: 'rotate(-58deg) scaleX(1.2)', offset: .4 }, { opacity: 0, transform: 'rotate(-58deg) scaleX(1.2)' }], { duration: 420, easing: 'ease-out' }).onfinish = () => mark.remove();
+    const halves = [['left', `inset(0 ${(1 - f) * 100}% 0 0)`, '0% 50%', long ? -3 : -16], ['right', `inset(0 0 0 ${f * 100}%)`, '100% 50%', long ? 3 : 14]].map(([side, clip, origin, rot]) => {
+      const h = el.cloneNode(true); h.classList.add('snip-half'); h.removeAttribute('data-cut');
+      h.style.clipPath = clip; h.style.transformOrigin = origin; el.after(h);
+      if (!reduce.matches) h.animate([{ transform: b + 'translate(0,0) rotate(0deg)', opacity: 1 },
+        { transform: b + `translate(${side === 'left' ? -4 : 4}px, ${long ? 26 : 10}px) rotate(${rot * .6}deg)`, opacity: 1, offset: .45 },
+        { transform: b + `translate(${side === 'left' ? -10 : 10}px, ${long ? 70 : 46}px) rotate(${rot}deg)`, opacity: 0 }],
+        { duration: long ? 1300 : 900, easing: 'cubic-bezier(.4,0,.7,1)', fill: 'forwards' });
+      else h.style.opacity = '0';
+      return h;
+    });
+    el.style.visibility = 'hidden';
+    setTimeout(() => {   // a fresh strip of tape goes back on
+      halves.forEach(h => h.remove());
+      el.style.visibility = ''; delete el.dataset.cut;
+      if (!reduce.matches) el.animate([{ opacity: 0, transform: b + 'scaleX(.6)' }, { opacity: 1, transform: b + 'scaleX(1)' }], { duration: 380, easing: 'ease-out' });
+    }, 4500);
+  }
+  document.addEventListener('click', e => {
+    if (e.target.closest('a, button, input, textarea, select')) return;
+    const t = tapeAt(e.clientX, e.clientY);
+    if (t) snip(t, e.clientX, e.clientY);
+  });
 })();
