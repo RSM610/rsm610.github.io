@@ -26,24 +26,31 @@ try {
 // The one moment: drop the parcel
 const label = document.getElementById('label'), under = document.getElementById('under');
 let dropped = false;
+const note = document.getElementById('note');
 function drop(g) {
   if (dropped) return; dropped = true;
   label.classList.add('falling', 'dropped');
   document.getElementById('indText').textContent = 'Impact indicator triggered.';
   setTimeout(() => {
     label.classList.remove('falling');
-    under.innerHTML = `<div class="readout">${g.toFixed(1)} g recorded. 0.1 AVAX paid to the customer.</div>
-      <p>No claim form, no adjuster, no waiting. This was an animation; the tracking page shows the real transactions.</p>
-      <p><a href="dashboard.html">See it on the tracking page</a> or <a href="#" id="again">pack another parcel</a></p>`;
-    document.getElementById('again').onclick = e => { e.preventDefault(); reset(); };
+    document.getElementById('noteG').textContent = g.toFixed(1);
+    under.innerHTML = '<button class="btn" id="again">Pack another parcel</button>';
+    document.getElementById('again').onclick = reset;
+    if (typeof note.showModal === 'function' && !note.open) note.showModal();
+    else note.setAttribute('open', '');
   }, 950);
 }
 function reset() {
+  if (note.open) note.close();
   dropped = false; label.classList.remove('dropped');
   document.getElementById('indText').textContent = 'Impact indicator. Turns red if this parcel is hit hard enough to pay out.';
   under.innerHTML = `<button class="btn solid" id="drop">Drop the parcel</button><p id="shakeHint" ${shakeOn ? '' : 'hidden'}>Or give your phone a hard shake.</p>`;
   document.getElementById('drop').onclick = () => drop(3.4);
 }
+document.getElementById('noteAgain').onclick = reset;
+document.getElementById('noteClose').onclick = () => note.close();
+// click on the dimmed backdrop closes it
+note.addEventListener('click', e => { if (e.target === note) note.close(); });
 document.getElementById('drop').onclick = () => drop(3.4);
 
 // On phones, a real shake drops it too (Android Chrome needs no permission prompt)

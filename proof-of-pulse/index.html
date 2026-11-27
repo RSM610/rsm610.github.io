@@ -107,32 +107,34 @@
       </svg>
       <ol class="stops" role="list">
         <li class="stop up s1" role="listitem">
-          <div class="card"><span class="km">Stop 1 of 4</span><h3>Booked in Lahore</h3>
+          <div class="card"><span class="tape-piece a" aria-hidden="true"></span><span class="km">Stop 1 of 4</span><h3>Booked in Lahore</h3>
             <p>The seller pays a 5% premium. The full cover is set aside in the insurance pool before the parcel moves.</p>
             <span class="chain">Recorded: policy, cover, trigger level</span></div>
           <svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#FBFBF8" stroke="#000" stroke-width="4"/><text x="24" y="31" text-anchor="middle" font-size="21" font-weight="800">1</text></svg>
         </li>
         <li class="stop down s2" role="listitem">
           <svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#FBFBF8" stroke="#000" stroke-width="4"/><text x="24" y="31" text-anchor="middle" font-size="21" font-weight="800">2</text></svg>
-          <div class="card"><span class="km">Stop 2 of 4</span><h3>Scanned at Bahawalpur</h3>
+          <div class="card"><span class="tape-piece b" aria-hidden="true"></span><span class="km">Stop 2 of 4</span><h3>Scanned at Bahawalpur</h3>
             <p>The sensor signs where the parcel is. Seller and customer see the same tracking history, and neither can edit it.</p>
             <span class="chain">Recorded: location, signed by the sensor</span></div>
         </li>
         <li class="stop up s3 hit" role="listitem">
-          <div class="card"><span class="km">Stop 3 of 4</span><h3>Dropped near Rahim Yar Khan</h3>
+          <div class="card"><span class="tape-piece a" aria-hidden="true"></span><span class="km">Stop 3 of 4</span><h3>Dropped near Rahim Yar Khan</h3>
             <p>The sensor reads 3.4 g, over the 2.5 g trigger. The same transaction that records the drop pays the customer.</p>
             <span class="chain">Recorded: impact reading and payout</span></div>
           <svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L45 42 H3 Z" fill="#FBFBF8" stroke="#D3241C" stroke-width="4.5" stroke-linejoin="round"/><text x="24" y="37" text-anchor="middle" font-size="22" font-weight="900" fill="#000">!</text></svg>
         </li>
         <li class="stop down s4" role="listitem">
           <svg class="sign" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#FBFBF8" stroke="#000" stroke-width="4"/><text x="24" y="31" text-anchor="middle" font-size="21" font-weight="800">4</text></svg>
-          <div class="card"><span class="km">Stop 4 of 4</span><h3>Delivered in Karachi</h3>
+          <div class="card"><span class="tape-piece b" aria-hidden="true"></span><span class="km">Stop 4 of 4</span><h3>Delivered in Karachi</h3>
             <p>The customer opens a broken dinner set, but the refund is already in their Core wallet. The seller didn't pay it.</p>
             <span class="chain">Recorded: final scan, policy closed</span></div>
         </li>
       </ol>
     </div>
   </section>
+
+  <div class="tape-divider" aria-hidden="true"><span></span></div>
 
   <section class="why">
     <div>
@@ -151,6 +153,19 @@
     </div>
   </section>
 </main>
+
+<dialog class="note" id="note" aria-labelledby="noteH">
+  <span class="tape-piece tl" aria-hidden="true"></span><span class="tape-piece tr" aria-hidden="true"></span>
+  <button class="note-x" id="noteClose" aria-label="Close">&times;</button>
+  <p class="note-ref">Delivery note for PP-100001</p>
+  <h2 id="noteH">0.1 AVAX refunded to the customer</h2>
+  <p class="note-g"><b><span id="noteG">3.4</span> g</b> impact recorded near Rahim Yar Khan, over the 2.5 g trigger.</p>
+  <p>No claim form, no adjuster, no waiting. This was an animation; the tracking page shows the real transactions on Avalanche.</p>
+  <div class="note-actions">
+    <a class="btn solid" href="dashboard.html">See it on the tracking page</a>
+    <button class="btn" id="noteAgain">Pack another parcel</button>
+  </div>
+</dialog>
 
 <footer>
   <span>Built for BASECAMP 2026 on Avalanche. Refunds are paid to the customer's <a href="https://core.app" target="_blank" rel="noopener noreferrer">Core</a> wallet.</span>
