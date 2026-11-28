@@ -1,0 +1,15 @@
+{
+  "name": "proof-of-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "POP: parcel insurance for sellers on Avalanche. A sensor in the parcel proves damage and the contract pays the seller automatically.",
+  "scripts": {
+    "compile": "node test/compile.js",
+    "test": "node test/compile.js && node test/contract.test.js"
+  },
+  "devDependencies": {
+    "ethers": "6.13.4",
+    "ganache": "7.9.2",
+    "solc": "0.8.24"
+  }
+}
