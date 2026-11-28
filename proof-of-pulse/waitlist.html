@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; img-src 'self' data:; connect-src https://docs.google.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POP | Join the waitlist</title>
+<meta name="description" content="Join the POP waitlist: parcels that prove their own damage and refund the customer automatically.">
+<link rel="icon" href="logo.svg?v=5" type="image/svg+xml">
+<link rel="stylesheet" href="landing.css?v=10">
+<style>
+  .wl { max-width:1120px; margin:0 auto; padding:56px 24px 96px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,460px); gap:56px; align-items:center; }
+  .wl h1 { font-size:clamp(52px, 8vw, 104px); font-weight:900; font-stretch:68%; line-height:.92; margin:0 0 20px; }
+  .wl .lede { font-size:21px; line-height:1.45; max-width:30ch; margin:0 0 28px; }
+  .wl ul { list-style:none; padding:0; margin:0; }
+  .wl li { font-size:18px; padding:10px 0 10px 34px; position:relative; border-top:2px dashed rgba(0,0,0,.25); }
+  .wl li::before { content:''; position:absolute; left:0; top:15px; width:18px; height:18px; border:2.5px solid var(--ink); border-radius:3px; background:var(--paper); }
+  .slip { position:relative; background:var(--paper); border:3px solid var(--ink); border-radius:4px; padding:34px 30px 28px; transform:rotate(1.2deg); box-shadow:0 26px 30px -22px rgba(60,35,10,.7); }
+  .slip::before, .slip::after { content:''; position:absolute; top:-16px; width:120px; height:32px; background:var(--tape); }
+  .slip::before { left:-26px; transform:rotate(-24deg); } .slip::after { right:-26px; transform:rotate(22deg); }
+  .slip h2 { margin:0 0 4px; font-size:30px; font-weight:900; font-stretch:75%; }
+  .slip .sub { margin:0 0 20px; font-size:16px; color:#5A4A33; }
+  .slip label { display:block; font-size:15px; font-weight:800; margin:14px 0 6px; }
+  .slip input, .slip select { width:100%; font:inherit; font-size:17px; padding:12px 12px; border:2.5px solid var(--ink); border-radius:4px; background:#fff; color:var(--ink); }
+  .slip .roles { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .slip .roles label { margin:0; font-weight:700; }
+  .slip .roles input { position:absolute; opacity:0; width:1px; height:1px; }
+  .slip .roles span { display:block; text-align:center; padding:11px 6px; border:2.5px solid var(--ink); border-radius:4px; background:#fff; font-size:16px; }
+  .slip .roles input:checked + span { background:var(--ink); color:var(--paper); }
+  .slip .roles input:focus-visible + span { outline:3px solid var(--ink); outline-offset:3px; }
+  .slip .btn { width:100%; margin-top:22px; font-size:19px; }
+  .slip .fine { font-size:14px; color:#5A4A33; margin:12px 0 0; }
+  .slip .err { color:var(--red); font-weight:700; font-size:15px; margin:12px 0 0; }
+  .done { text-align:center; padding:20px 0 6px; }
+  .done h2 { font-size:40px; }
+  .stamp { display:inline-block; border:5px solid var(--red); color:var(--red); border-radius:8px; padding:4px 18px; font-size:34px; font-weight:900; font-stretch:70%; transform:rotate(-8deg); margin-bottom:16px; }
+  [hidden] { display:none !important; }
+  @media (max-width:860px) { .wl { grid-template-columns:1fr; gap:40px; padding-top:32px; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="./" aria-label="POP, Proof-of-Pulse"><img src="logo.svg?v=5" alt="" width="40" height="40"><span class="wm"><b>POP</b><small>Proof-of-Pulse</small></span></a>
+  <nav>
+    <a href="dashboard.html">Track a parcel</a>
+    <a href="device.html" class="hide-sm">Sensor page</a>
+  </nav>
+</header>
+
+<main class="wl">
+  <section>
+    <h1>Join the POP waitlist.</h1>
+    <p class="lede">Ship fragile parcels that prove their own damage, and refund the customer automatically.</p>
+    <ul>
+      <li>Sellers: be first to offer insured, auto-refund delivery</li>
+      <li>Couriers: proof that clears you when the damage wasn’t yours</li>
+      <li>Shoppers: get your money back without a claim form</li>
+    </ul>
+  </section>
+
+  <section class="slip" aria-labelledby="formTitle">
+    <form id="wl" novalidate>
+      <h2 id="formTitle">Reserve your spot</h2>
+      <p class="sub">We’ll email you when POP opens for your city.</p>
+      <label for="wlName">Name</label>
+      <input id="wlName" name="name" autocomplete="name" maxlength="80" required>
+      <label for="wlEmail">Email</label>
+      <input id="wlEmail" name="email" type="email" autocomplete="email" maxlength="120" required>
+      <label id="roleLabel">I’m a</label>
+      <div class="roles" role="radiogroup" aria-labelledby="roleLabel">
+        <label><input type="radio" name="role" value="Seller" checked><span>Seller</span></label>
+        <label><input type="radio" name="role" value="Courier"><span>Courier</span></label>
+        <label><input type="radio" name="role" value="Shopper"><span>Shopper</span></label>
+      </div>
+      <label for="wlCity">City</label>
+      <input id="wlCity" name="city" autocomplete="address-level2" maxlength="60" placeholder="Lahore, Karachi, Islamabad…">
+      <button class="btn solid" type="submit" id="wlBtn">Join the waitlist</button>
+      <p class="err" id="wlErr" role="alert" hidden></p>
+      <p class="fine">We only use your email to tell you about POP.</p>
+    </form>
+    <div class="done" id="wlDone" hidden>
+      <div class="stamp">ON THE LIST</div>
+      <h2>You’re in.</h2>
+      <p>We’ll email you when POP opens near you.</p>
+      <a class="btn" href="./">Back to POP</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="mark" href="./" aria-label="POP, Proof-of-Pulse"><img src="logo.svg?v=5" alt="" width="34" height="34"><span class="wm"><b>POP</b><small>Proof-of-Pulse</small></span></a>
+  <nav>
+    <a href="dashboard.html">Track a parcel</a>
+    <a href="device.html">Sensor page</a>
+    <a href="waitlist.html">Join the waitlist</a>
+  </nav>
+  <span class="made">Built at BASECAMP 2026 on Avalanche</span>
+</footer>
+
+<script src="waitlist.js?v=1"></script>
+</body>
+</html>
