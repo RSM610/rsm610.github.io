@@ -63,7 +63,7 @@
   <section class="slip" aria-labelledby="formTitle">
     <form id="wl" novalidate>
       <h2 id="formTitle">Reserve your spot</h2>
-      <p class="sub">We’ll email you when POP opens for your city.</p>
+      <p class="sub">Be the first to know when POP goes live.</p>
       <label for="wlName">Name</label>
       <input id="wlName" name="name" autocomplete="name" maxlength="80" required>
       <label for="wlEmail">Email</label>
@@ -74,8 +74,6 @@
         <label><input type="radio" name="role" value="Courier"><span>Courier</span></label>
         <label><input type="radio" name="role" value="Shopper"><span>Shopper</span></label>
       </div>
-      <label for="wlCity">City</label>
-      <input id="wlCity" name="city" autocomplete="address-level2" maxlength="60" placeholder="Lahore, Karachi, Islamabad…">
       <button class="btn solid" type="submit" id="wlBtn">Join the waitlist</button>
       <p class="err" id="wlErr" role="alert" hidden></p>
       <p class="fine">We only use your email to tell you about POP.</p>
@@ -83,7 +81,7 @@
     <div class="done" id="wlDone" hidden>
       <div class="stamp">ON THE LIST</div>
       <h2>You’re in.</h2>
-      <p>We’ll email you when POP opens near you.</p>
+      <p>We’ll let you know the moment POP goes live.</p>
       <a class="btn" href="./">Back to POP</a>
     </div>
   </section>
@@ -99,6 +97,6 @@
   <span class="made">Built at BASECAMP 2026 on Avalanche</span>
 </footer>
 
-<script src="waitlist.js?v=1"></script>
+<script src="waitlist.js?v=2"></script>
 </body>
 </html>

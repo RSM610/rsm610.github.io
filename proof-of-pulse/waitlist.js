@@ -4,7 +4,7 @@
 
   // ---- Google Form connection (fill these in from the form's prefilled link) ----
   const FORM_ID = '1FAIpQLSe4YMyza-BA-JA_HZnDCZZeMujcp7WpTlBWTk5RJVW7ChjsGw';
-  const ENTRY = { name: 'entry.1631341795', email: 'entry.2040037950', role: 'entry.989350781', city: 'entry.1205793858' };
+  const ENTRY = { name: 'entry.1631341795', email: 'entry.2040037950', role: 'entry.989350781' };
   // ---------------------------------------------------------------------------------
 
   const $ = id => document.getElementById(id);
@@ -18,13 +18,12 @@
     const name = $('wlName').value.trim();
     const email = $('wlEmail').value.trim();
     const role = (form.querySelector('input[name="role"]:checked') || {}).value || '';
-    const city = $('wlCity').value.trim();
     if (!name) return showErr('Please add your name.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showErr('That email doesn’t look right.');
     if (!ready) return showErr('The waitlist isn’t connected yet. Please try again soon.');
 
     const body = new URLSearchParams();
-    body.set(ENTRY.name, name); body.set(ENTRY.email, email); body.set(ENTRY.role, role); body.set(ENTRY.city, city);
+    body.set(ENTRY.name, name); body.set(ENTRY.email, email); body.set(ENTRY.role, role);
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
       // Google Forms doesn't allow reading the reply from another site, so the request is sent without reading it back.
