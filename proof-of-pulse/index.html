@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>POP | Proof-of-Pulse: parcels that file their own claim</title>
-<meta name="description" content="A sensor rides inside the parcel. If it gets dropped hard enough, the insurance pays the customer on Avalanche within seconds. No claim form.">
+<meta name="description" content="A sensor rides inside the parcel. If it gets dropped hard enough, the insurance pays the seller on Avalanche within seconds. No claim form.">
 <script src="vendor/qrcode.js?v=5"></script>
 <link rel="icon" href="logo.svg?v=5" type="image/svg+xml">
 <link rel="stylesheet" href="landing.css?v=10">
@@ -48,7 +48,7 @@
   <div class="hero">
     <div>
       <h1>The parcel files its own claim.</h1>
-      <p class="lede">A sensor rides inside the box. If the parcel is dropped hard enough to break what's inside, the sensor signs that reading onto Avalanche and the insurance pays the customer within seconds. Nobody fills in a form or argues with the courier.</p>
+      <p class="lede">A sensor rides inside the box. If the parcel is dropped hard enough to break what's inside, the sensor signs that reading onto Avalanche and the insurance pays the seller within seconds, so they can refund or replace the order without taking the loss. Nobody fills in a form or argues with the courier.</p>
       <div class="ctas">
         <a class="btn solid" href="dashboard.html">Track a parcel</a>
         <a class="btn" href="device.html">Set up a parcel sensor</a>
@@ -88,7 +88,7 @@
           </div>
           <a class="qr" id="qr" href="dashboard.html" aria-label="Open the tracking page"></a>
         </div>
-        <div class="stamp" aria-hidden="true">REFUNDED<small>0.1 AVAX</small></div>
+        <div class="stamp" aria-hidden="true">PAID OUT<small>0.1 AVAX</small></div>
       </div></div>
 
       <div class="under" id="under" aria-live="polite">
@@ -129,9 +129,9 @@
           <article class="receipt tl">
             <span class="tape-piece a" aria-hidden="true"></span>
             <header><span class="r-brand">POP</span><span class="r-sub">PROOF-OF-PULSE</span><span>STOP 03 / 04</span><span class="r-place">NEAR RAHIM YAR KHAN</span></header>
-            <h3>Dropped. Refund paid.</h3>
-            <p>A 3.4 g hit beats the 2.5 g trigger. The same transaction pays the customer.</p>
-            <div class="r-rows"><div class="ln"><span>Impact</span><span>3.4 g</span></div><div class="ln"><span>Trigger</span><span>2.5 g</span></div><div class="ln"><span>Refund</span><span>0.1 AVAX</span></div></div><span class="r-stamp">PAID</span>
+            <h3>Dropped. Seller paid.</h3>
+            <p>A 3.4 g hit beats the 2.5 g trigger. The same transaction pays the seller.</p>
+            <div class="r-rows"><div class="ln"><span>Impact</span><span>3.4 g</span></div><div class="ln"><span>Trigger</span><span>2.5 g</span></div><div class="ln"><span>Payout</span><span>0.1 AVAX</span></div></div><span class="r-stamp">PAID</span>
             <footer><span class="r-bars" aria-hidden="true"></span><span>Recorded on Avalanche</span></footer>
           </article>
           <svg class="hop" viewBox="0 0 64 56" aria-hidden="true"><path class="h-o" d="M4 40 C14 40 20 34 24 26 C29 14 18 8 15 18 C12 28 30 36 42 32 C50 30 55 26 58 21"/><path class="h-d" d="M4 40 C14 40 20 34 24 26 C29 14 18 8 15 18 C12 28 30 36 42 32 C50 30 55 26 58 21"/><path class="h-head" d="M51 16 L61 18 L57 27 Z"/></svg>
@@ -141,8 +141,8 @@
             <span class="tape-piece b" aria-hidden="true"></span>
             <header><span class="r-brand">POP</span><span class="r-sub">PROOF-OF-PULSE</span><span>STOP 04 / 04</span><span class="r-place">KARACHI</span></header>
             <h3>Delivered</h3>
-            <p>The box arrives broken, but the money is already in the customer's Core wallet.</p>
-            <div class="r-rows"><div class="ln"><span>Claim forms</span><span>0</span></div><div class="ln"><span>Refund</span><span>already paid</span></div><div class="ln"><span>Policy</span><span>closed</span></div></div>
+            <p>The box arrives broken, but the seller has already been paid, so making it right with the customer costs them nothing.</p>
+            <div class="r-rows"><div class="ln"><span>Claim forms</span><span>0</span></div><div class="ln"><span>Payout</span><span>already paid</span></div><div class="ln"><span>Policy</span><span>closed</span></div></div>
             <footer><span class="r-bars" aria-hidden="true"></span><span>Recorded on Avalanche</span></footer>
           </article>
         </li>
@@ -179,9 +179,9 @@
   <span class="tape-piece tl" aria-hidden="true"></span><span class="tape-piece tr" aria-hidden="true"></span>
   <button class="note-x" id="noteClose" aria-label="Close">&times;</button>
   <p class="note-ref">Delivery note for PP-100001</p>
-  <h2 id="noteH">0.1 AVAX refunded to the customer</h2>
+  <h2 id="noteH">0.1 AVAX paid out to the seller</h2>
   <p class="note-g"><b><span id="noteG">3.4</span> g</b> impact recorded near Rahim Yar Khan, over the 2.5 g trigger.</p>
-  <p>No claim form, no adjuster, no waiting. Real refunds show up on the tracking page.</p>
+  <p>No claim form, no adjuster, no waiting. Real payouts show up on the tracking page.</p>
   <div class="note-actions">
     <a class="btn solid" href="dashboard.html">See it on the tracking page</a>
     <button class="btn" id="noteAgain">Pack another parcel</button>

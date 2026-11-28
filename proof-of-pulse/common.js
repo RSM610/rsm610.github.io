@@ -35,7 +35,7 @@
   }
 
   const STAGES = ['Label created', 'Picked up', 'In transit', 'Out for delivery', 'Delivered'];
-  const STATUS = ['None', 'Insured', 'Refunded', 'Delivered safe'];
+  const STATUS = ['None', 'Insured', 'Paid out', 'Delivered safe'];
   const trackingNo = id => 'PP-' + String(100000 + Number(id));
   const idFromTracking = t => { const m = String(t || '').match(/(\d{6})/); return m ? Number(m[1]) - 100000 : null; };
   const e5 = v => Math.round(v * 1e5);

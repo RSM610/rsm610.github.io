@@ -123,7 +123,7 @@ $('sendGas').onclick = () => run('Send fuel to sensor', async () => {
 });
 $('fund').onclick = () => run('Fund pool', async () => { await (await writable().fund({ value: ethers.parseEther($('fundIn').value) })).wait(); return $('fundIn').value + ' AVAX'; });
 $('create').onclick = () => run('Create shipment', async () => {
-  const ben = $('benIn').value.trim(); if (!ethers.isAddress(ben)) throw new Error('Enter the customer address');
+  const ben = $('benIn').value.trim() || (await getSigner()).address; if (!ethers.isAddress(ben)) throw new Error('That payout wallet address doesn\'t look right');
   const payout = ethers.parseEther($('payIn').value), premium = (payout * 500n + 9999n) / 10000n;
   const thr = Math.round(parseFloat($('thrIn').value) * 1000);
   const from = POP.cityKey($('fromIn').value) || $('fromIn').value.trim(), to = POP.cityKey($('toIn').value) || $('toIn').value.trim();
@@ -194,7 +194,7 @@ const fmtTime = ts => ts ? new Date(ts * 1000).toLocaleString([], { month: 'shor
 
 function view(p, id) {
   const st = Number(p.status), stage = Number(p.stage), thr = Number(p.thresholdMilliG) / 1000, peakG = Number(p.peakMilliG) / 1000;
-  if (st === 2) return { head: stage === 4 ? 'Delivered — damaged, refund paid' : 'Damaged in transit — refund paid', cls: 'red', pill: ['💸 Refunded', 'bad'], dot: 'var(--red)' };
+  if (st === 2) return { head: stage === 4 ? 'Delivered — damaged, seller paid' : 'Damaged in transit — seller paid', cls: 'red', pill: ['💸 Paid out', 'bad'], dot: 'var(--red)' };
   if (st === 3) return { head: 'Delivered — no damage', cls: 'green', pill: ['✓ Closed · no claim', 'ok'], dot: 'var(--green)' };
   if (peakG >= thr * 0.6) return { head: STAGES[stage] + ' — rough handling detected', cls: 'amber', pill: ['🛡️ Insured', 'warn'], dot: 'var(--amber)' };
   return { head: stage === 0 ? 'Label created — awaiting pickup' : STAGES[stage], cls: 'blue', pill: ['🛡️ Insured', 'blue'], dot: 'var(--blue)' };
@@ -298,7 +298,7 @@ function renderTimeline(p, evs, id) {
       title = a.breached ? `💥 Damage-level impact: ${g} g` : `⚠️ Rough handling: ${g} g`;
       sub = a.breached ? 'Exceeded payout threshold' : 'Logged, below payout threshold'; node = a.breached ? 'n-red' : 'n-amber';
     }
-    else if (e.name === 'PaidOut') { title = `💸 Refund paid automatically: ${trim0(fmt(a.amount, 3))} AVAX`; sub = `To ${short(a.beneficiary)} · same transaction as the impact`; node = 'n-red'; }
+    else if (e.name === 'PaidOut') { title = `💸 Seller paid automatically: ${trim0(fmt(a.amount, 3))} AVAX`; sub = `To ${short(a.beneficiary)} · same transaction as the impact`; node = 'n-red'; }
     else if (e.name === 'Delivered') { if (a.safe) { title = 'Insurance closed: no claim'; sub = 'Reserved cover released back to the pool'; node = 'n-green'; } else continue; }
     else continue;
     items.push(`<li><div class="time">${t[0] || ''}<br>${t[1] || ''}</div><div class="node ${node}"></div><div class="ev"><b>${escapeHtml(title)}</b><span>${escapeHtml(sub)}</span><br>${link(e.hash, 'tx ' + e.hash.slice(0, 10) + '…')}</div></li>`);

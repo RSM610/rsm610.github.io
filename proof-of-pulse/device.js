@@ -96,7 +96,7 @@ function renderShipment() {
   $('pStage').textContent = STAGES[Number(policy.stage)];
   const st = Number(policy.status);
   $('pStatus').textContent = STATUS[st]; $('pStatus').className = 'pill ' + (st === 1 ? 'warn' : st === 2 ? 'bad' : 'ok');
-  $('pMeta').textContent = `If it's damaged, the customer (${short(policy.beneficiary)}) gets ${ethers.formatEther(policy.payout)} AVAX back automatically.`;
+  $('pMeta').textContent = `If it's damaged, the seller (${short(policy.beneficiary)}) is paid ${ethers.formatEther(policy.payout)} AVAX automatically.`;
   $('gthr').textContent = thresholdG.toFixed(1);
   drawSpark();
 }
@@ -186,16 +186,16 @@ async function fire(g) {
     const sent = await send(iface.encodeFunctionData('reportImpact', [policyId, Math.min(Math.round(g * 1000), 4294967295)]));
     step(3, 'done'); step(4, 'done'); step(5, 'active');
     const rc = await receipt(sent.hash);
-    if (rc.status !== 1) throw new Error('The update was rejected. This parcel may already be refunded or delivered.');
+    if (rc.status !== 1) throw new Error('The update was rejected. This parcel may already be paid out or delivered.');
     const paid = rc.logs.map(l => { try { return iface.parseLog(l); } catch { return null; } }).find(e => e && e.name === 'PaidOut');
     const secs = ((performance.now() - t0) / 1000).toFixed(2);
     step(5, 'done'); state = 'done'; flash('green'); navigator.vibrate?.([100, 60, 100, 60, 300]);
-    activity(`💥 Hard hit (${g.toFixed(2)} g): refund sent`, sent.hash, '✓');
+    activity(`💥 Hard hit (${g.toFixed(2)} g): payout sent`, sent.hash, '✓');
     const link = txUrl(sent.hash) ? `<br><a href="${txUrl(sent.hash)}" target="_blank" rel="noopener noreferrer">See the proof on Avalanche ↗</a>` : '';
     $('result').innerHTML = paid
-      ? `✅ Customer refunded ${ethers.formatEther(paid.args.amount)} AVAX in ${secs}s<br><span style="font-size:14px;color:var(--mut)">Hit of ${g.toFixed(2)} g. No claim form needed.</span>${link}`
-      : `Bump written down (${g.toFixed(2)} g). Not hard enough for a refund.${link}`;
-    $('arm').textContent = 'Refund paid. Keep scanning stops, or start over.'; $('arm').disabled = true;
+      ? `✅ Seller paid ${ethers.formatEther(paid.args.amount)} AVAX in ${secs}s<br><span style="font-size:14px;color:var(--mut)">Hit of ${g.toFixed(2)} g. No claim form needed.</span>${link}`
+      : `Bump written down (${g.toFixed(2)} g). Not hard enough for a payout.${link}`;
+    $('arm').textContent = 'Seller paid. Keep scanning stops, or start over.'; $('arm').disabled = true;
     loadShipment().catch(() => {});
   } catch (e) {
     state = 'armed'; [2, 3, 4, 5].forEach(i => step(i, ''));

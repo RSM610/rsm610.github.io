@@ -11,7 +11,7 @@
 <script src="vendor/ethers.umd.min.js?v=5"></script>
 <script src="vendor/qrcode.js?v=5"></script>
 <script src="vendor/leaflet.js?v=5"></script>
-<script src="common.js?v=5"></script>
+<script src="common.js?v=6"></script>
 <style>
   @font-face { font-family:'Archivo'; src:url('fonts/archivo.woff2') format('woff2'); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
   :root { --red:#D3241C; --green:#1E8A4C; --amber:#B7791F; --blue:#1B4FA0; --navy:#1B2A4A; --yellow:#FFC21A; --kraft:#B8925F; --kraft-light:#C9A675; --bg:#B8925F; --card:#FFFEF8; --card2:#F6EFDF; --line:#D8C7A3; --mut:#6B5536; --txt:#141414; --tape:rgba(232,200,120,.62); }
@@ -159,9 +159,9 @@
 <section class="kpis">
   <div class="kpi"><small>Shipments</small><b id="kShip">—</b></div>
   <div class="kpi amber"><small>In transit</small><b id="kTransit">—</b></div>
-  <div class="kpi red"><small>Damaged · refunded</small><b id="kDamaged">—</b></div>
+  <div class="kpi red"><small>Damaged · paid out</small><b id="kDamaged">—</b></div>
   <div class="kpi green"><small>Delivered safe</small><b id="kSafe">—</b></div>
-  <div class="kpi"><small>Total refunded</small><b id="kPaid">—</b></div>
+  <div class="kpi"><small>Total paid out</small><b id="kPaid">—</b></div>
   <div class="kpi"><small>Pool liquidity (free)</small><b id="kPool">—</b></div>
 </section>
 
@@ -192,7 +192,7 @@
         <div class="card">
           <h3>Live route <span id="mapNote" style="text-transform:none;letter-spacing:0"></span></h3>
           <div id="map"></div>
-          <div class="legend"><span><span class="dot" style="background:var(--blue)"></span>Origin</span><span><span class="dot" style="background:var(--green)"></span>Signed scan</span><span><span class="dot" style="background:var(--amber)"></span>Rough handling</span><span><span class="dot" style="background:var(--red)"></span>Damage → refund</span><span>- - planned route</span></div>
+          <div class="legend"><span><span class="dot" style="background:var(--blue)"></span>Origin</span><span><span class="dot" style="background:var(--green)"></span>Signed scan</span><span><span class="dot" style="background:var(--amber)"></span>Rough handling</span><span><span class="dot" style="background:var(--red)"></span>Damage → payout</span><span>- - planned route</span></div>
         </div>
         <div class="card">
           <h3>Damage report <span class="mono" id="dmgSrc" style="text-transform:none;letter-spacing:0"></span></h3>
@@ -217,14 +217,14 @@
         </div>
         <div class="card">
           <h3>Insurance &amp; proof</h3>
-          <div class="mut" style="font-size:12px">Customer wallet (refunds land here, e.g. in Core)</div>
+          <div class="mut" style="font-size:12px">Seller's payout wallet (e.g. in Core)</div>
           <div class="bigbal" id="custBal">—<small> AVAX</small></div>
           <div id="custDelta" style="color:var(--green);font-weight:700;min-height:20px"></div>
           <div class="kv"><span>Coverage</span><span id="iCover"></span></div>
           <div class="kv"><span>Premium paid</span><span id="iPrem"></span></div>
           <div class="kv"><span>Payout trigger</span><span id="iThr"></span></div>
           <div class="kv"><span>Claim status</span><span id="iClaim"></span></div>
-          <div class="kv"><span>Beneficiary</span><span class="mono" id="iBen"></span></div>
+          <div class="kv"><span>Payout to</span><span class="mono" id="iBen"></span></div>
           <div class="kv"><span>Seller (insured)</span><span class="mono" id="iSeller"></span></div>
           <div class="kv"><span>Signing sensor</span><span class="mono" id="iOracle"></span></div>
           <div class="kv"><span>Contract</span><span class="mono" id="iContract"></span></div>
@@ -238,7 +238,7 @@
 <div id="overlay" title="click to close">
   <div class="note-card">
   <div class="o0" id="oNo"></div>
-  <div class="o1">✅ DAMAGE DETECTED · REFUND PAID</div>
+  <div class="o1">✅ DAMAGE DETECTED · SELLER PAID</div>
   <div class="o2" id="oAmt"></div>
   <div class="o3" id="oSub"></div>
   <div class="o4" id="oTx"></div>
@@ -280,8 +280,8 @@
     <div><label>To</label><input id="toIn" value="Karachi" list="cities" maxlength="40"></div>
   </div>
   <datalist id="cities"></datalist>
-  <label>Customer (beneficiary) address</label>
-  <input id="benIn" placeholder="0x… customer's Core Wallet">
+  <label>Seller's payout wallet (leave empty to use your connected wallet)</label>
+  <input id="benIn" placeholder="0x… seller's Core wallet">
   <div class="row">
     <div><label>Cover / payout (AVAX)</label><input id="payIn" value="0.1"></div>
     <div><label>Damage threshold (g)</label><input id="thrIn" value="2.5"></div>
@@ -296,6 +296,6 @@
   <div id="log"></div>
 </aside>
 
-<script src="dashboard.js?v=6"></script>
+<script src="dashboard.js?v=7"></script>
 </body>
 </html>
